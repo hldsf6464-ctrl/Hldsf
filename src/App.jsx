@@ -54,6 +54,7 @@ function App() {
   const [step, setStep] = useState(-1);
   const [saved, setSaved] = useState([]);
   const [showAll, setShowAll] = useState(false);
+  const [savedOpen, setSavedOpen] = useState(false);
   const questions = useMemo(()=>buildQuestions(answers),[answers]);
   const results = useMemo(()=>catalog.map(item=>({...item, score:scoreItem(item,answers)})).filter(x=>x.score>-50).sort((a,b)=>b.score-a.score || b.year-a.year),[answers]);
   const current = questions[step];
@@ -77,7 +78,7 @@ function App() {
     <header className="topbar">
       <a className="brand" href="#" onClick={e=>{e.preventDefault();restart();}}><span className="brand-mark"><Clapperboard size={19}/></span><span>PERDE <b>ARKASI</b></span></a>
       <div className="top-note"><span className="live-dot"/> Sana özel keşif alanı</div>
-      <button className="saved-link" onClick={()=>setShowAll(v=>!v)}><Bookmark size={16}/> Kaydettiklerim <span>{saved.length}</span></button>
+      <button className="saved-link" onClick={()=>setSavedOpen(v=>!v)}><Bookmark size={16}/> Kaydettiklerim <span>{saved.length}</span></button>
     </header>
 
     {step === -1 && <main className="hero">
@@ -95,7 +96,7 @@ function App() {
     </main>}
 
     {step >= 0 && !isResults && current && <main className="quiz-wrap">
-      <div className="quiz-top"><button className="back-btn" onClick={back}><ArrowLeft size={17}/> Geri</button><span>ZE VKİNİ TANIYALIM</span><button className="exit-btn" onClick={restart}>Başa dön <RotateCcw size={14}/></button></div>
+      <div className="quiz-top"><button className="back-btn" onClick={back}><ArrowLeft size={17}/> Geri</button><span>ZEVKİNİ TANIYALIM</span><button className="exit-btn" onClick={restart}>Başa dön <RotateCcw size={14}/></button></div>
       <div className="progress"><div style={{width:`${Math.min(100,((step+1)/questions.length)*100)}%`}}/></div>
       <section className="question-area">
         <div className="question-count">SORU {String(step+1).padStart(2,'0')} <span>/ {String(questions.length).padStart(2,'0')}</span></div>
@@ -127,7 +128,7 @@ function App() {
       <p className="prototype-note">Bu ilk sürüm örnek bir katalogla çalışıyor. Daha geniş ve güncel film/dizi kataloğu sonraki aşamada eklenecek.</p>
     </main>}
 
-    {showAll && step === -1 && <div className="saved-drawer"><div className="drawer-head"><h3>Kaydettiklerin</h3><button onClick={()=>setShowAll(false)}>Kapat ×</button></div>{saved.length===0?<p>Henüz kaydettiğin bir yapım yok. Öneriler arasından kalp simgesine dokunabilirsin.</p>:saved.map(id=>{const item=catalog.find(x=>x.id===id);return <div className="saved-item" key={id}><b>{item.title}</b><span>{item.year} · {item.type==='film'?'Film':'Dizi'}</span><button onClick={()=>toggleSave(id)}>Kaldır</button></div>;})}</div>}
+    {savedOpen && <div className="saved-drawer"><div className="drawer-head"><h3>Kaydettiklerin</h3><button onClick={()=>setSavedOpen(false)}>Kapat ×</button></div>{saved.length===0?<p>Henüz kaydettiğin bir yapım yok. Öneriler arasından kalp simgesine dokunabilirsin.</p>:saved.map(id=>{const item=catalog.find(x=>x.id===id);return <div className="saved-item" key={id}><b>{item.title}</b><span>{item.year} · {item.type==='film'?'Film':'Dizi'}</span><button onClick={()=>toggleSave(id)}>Kaldır</button></div>;})}</div>}
     <footer className="site-footer"><span>© 2026 PERDE ARKASI</span><span>İYİ SEYİRLER.</span></footer>
   </div>;
 }

@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Perde Arkası: ruh haline göre film ve dizi önerileri.">
+<title>Perde Arkası — Bu akşam ne izlesek?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#09090b;--ink:#f4f1ec;--mut:#9b968d;--red:#e0313a;--panel:#141416;--line:rgba(255,255,255,.12);--serif:"Fraunces",Georgia,serif;--sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);background:var(--bg)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:radial-gradient(ellipse 70% 40% at 50% -5%,rgba(224,49,58,.2),transparent 70%),var(--bg);color:var(--ink);font:16px/1.55 var(--sans)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px clamp(16px,4vw,48px);background:rgba(9,9,11,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.logo{background:0;border:0;padding:0;font:800 1.5rem var(--serif);letter-spacing:-.02em}.logo em{color:var(--red);font-style:normal}
+#q{flex:1;min-width:150px;max-width:340px;margin-left:auto;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:999px;padding:8px 16px}
+header nav{display:flex;gap:8px}
+main{max-width:1180px;margin:0 auto;padding:24px clamp(16px,4vw,48px) 40px;min-height:70vh}
+.in{animation:up .45s ease both}@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.btn{border:0;border-radius:8px;padding:11px 22px;font-weight:600;background:var(--red);color:#fff;transition:filter .15s,transform .15s}.btn:hover{filter:brightness(1.15)}.btn:active{transform:scale(.97)}
+.btn.g{background:rgba(255,255,255,.08);border:1px solid var(--line)}.btn.s{padding:8px 16px;font-size:.92rem}
+.hero{display:grid;grid-template-columns:1fr 270px;gap:clamp(20px,5vw,60px);align-items:center;padding:clamp(8px,3vw,30px) 0 26px}
+.kick{color:var(--red);font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;margin:0 0 8px}
+h1{font:800 clamp(2.4rem,7vw,4.6rem)/1 var(--serif);letter-spacing:-.03em;margin:0 0 14px}
+h2{font:800 clamp(1.7rem,4.5vw,2.8rem)/1.1 var(--serif);letter-spacing:-.02em;margin:0 0 10px}
+.vt{margin:6px 0 20px}
+.bl{font-size:1.08rem;color:#d9d3c7;max-width:52ch;margin:0 0 18px}
+.meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;color:var(--mut);margin-bottom:14px}
+.imdb{background:#f5c518;color:#111;font-weight:700;border-radius:4px;padding:1px 8px;font-size:.88rem}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 18px}
+.chip{background:transparent;border:1px solid var(--line);border-radius:999px;padding:7px 18px;color:var(--mut)}.chip[aria-pressed="true"]{background:var(--ink);color:#111;border-color:var(--ink)}
+.row h3{font:600 1.3rem var(--serif);margin:14px 0 4px}
+.rail{display:flex;gap:12px;overflow-x:auto;padding:10px 4px 16px}
+.card{flex:0 0 150px;background:0;border:0;padding:0;transition:transform .2s}.card:hover{transform:translateY(-5px) scale(1.04)}
+.poster{aspect-ratio:2/3;border-radius:8px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid rgba(255,255,255,.14);box-shadow:0 10px 30px rgba(0,0,0,.5);overflow:hidden;text-align:left;width:100%}
+.poster small{font-size:.62rem;letter-spacing:.16em;font-weight:600;opacity:.8}
+.poster b{font:800 1.05rem/1.08 var(--serif);overflow-wrap:anywhere}
+.poster span{font-size:.72rem;opacity:.85}
+.poster.big{padding:20px}.poster.big b{font-size:2rem}.poster.big small{font-size:.75rem}.poster.big span{font-size:.9rem}
+.grid,.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}.grid .card{flex:none}
+.rgrid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}.rc .card{width:100%}.rc p{margin:8px 0 0;font-size:.9rem;color:var(--mut)}.rc .pc{color:var(--red);font-weight:600;margin-top:10px}
+.det{display:grid;grid-template-columns:270px 1fr;gap:clamp(20px,5vw,50px);align-items:start}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:0 0 16px}.facts div{border:1px solid var(--line);border-radius:8px;padding:8px 12px}.facts small{display:block;color:var(--mut);font-size:.78rem}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}.tags span{border:1px solid var(--line);border-radius:999px;padding:2px 12px;font-size:.85rem;color:#d9d3c7}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,4vw,40px);max-width:760px;margin:0 auto;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.prog{display:flex;gap:6px;margin-bottom:8px}.prog i{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.14)}.prog i.on{background:var(--red)}
+.cnt,.sub{color:var(--mut);margin:0 0 18px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-bottom:22px}
+.tile{text-align:left;padding:16px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-weight:500;transition:border-color .15s,transform .15s}.tile:hover{transform:translateY(-2px)}.tile[aria-pressed="true"]{border-color:var(--red);background:rgba(224,49,58,.18)}
+.adv{margin-bottom:22px;color:var(--mut)}.adv summary{cursor:pointer;margin-bottom:10px}.adv label{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:8px 0;color:var(--ink)}.adv select{background:#1c1c20;border:1px solid var(--line);border-radius:6px;padding:6px 10px}
+.nav{display:flex;justify-content:space-between;gap:10px}
+.empty{color:var(--mut);padding:30px 0}
+footer{text-align:center;color:var(--mut);font-size:.85rem;padding:0 16px 28px}
+@media(max-width:700px){.hero,.det{grid-template-columns:1fr}.hero .poster{display:none}.det .poster{max-width:220px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.pxw{position:fixed;left:0;bottom:calc(10px + env(safe-area-inset-bottom,0px));width:64px;height:80px;z-index:15;cursor:pointer;will-change:transform}
+.px{width:64px;height:80px;image-rendering:pixelated;display:block}
+.pxb{position:absolute;bottom:88px;left:0;width:max-content;max-width:190px;background:#f4f1ec;color:#111;border-radius:10px;padding:8px 12px;font-size:.82rem;line-height:1.3;display:none;box-shadow:0 6px 20px rgba(0,0,0,.5)}.pxb.on{display:block}
+.pset{position:fixed;top:calc(env(safe-area-inset-top,0px) + 64px);right:16px;z-index:25;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:0 20px 50px rgba(0,0,0,.6);display:none}.pset.on{display:block}.pset h4{margin:0 0 6px;font:600 1rem var(--serif)}.pset label{display:flex;gap:10px;align-items:center;margin:8px 0;font-size:.92rem}
+html[data-t="light"]{--bg:#f6f3ee;--ink:#17141a;--mut:#6b655c;--panel:#fff;--line:rgba(0,0,0,.14);color-scheme:light}
+html[data-t="light"] header{background:rgba(246,243,238,.9)}
+html[data-t="light"] .bl,html[data-t="light"] .tags span{color:#3a352e}
+html[data-t="light"] .btn.g,html[data-t="light"] #q,html[data-t="light"] .tile{background:rgba(0,0,0,.05)}
+html[data-t="light"] .chip[aria-pressed="true"]{color:#f6f3ee}
+html[data-t="light"] .panel,html[data-t="light"] .pset{box-shadow:0 20px 50px rgba(0,0,0,.15)}
+html[data-t="light"] .adv select,html[data-t="light"] .pset select{background:#fff}
+html[data-m="1"] *{animation:none!important;transition:none!important}
+.facts{display:none}
+.kun{margin:0 0 18px;border:1px solid var(--line);border-radius:10px;overflow:hidden}.kun h4{margin:0;padding:10px 14px;font:600 .95rem var(--serif);border-bottom:1px solid var(--line)}.kr{display:flex;justify-content:space-between;gap:12px;padding:8px 14px;border-bottom:1px solid var(--line);font-size:.92rem}.kr span{color:var(--mut)}.kr b{text-align:right;font-weight:600}.kn{margin:0;padding:12px 14px;color:var(--mut);font-size:.9rem}
+.pxw,.px{width:calc(72px*var(--pz,1));height:calc(90px*var(--pz,1))}.pxb{bottom:calc(98px*var(--pz,1))}
+.pset{width:max-content;max-width:calc(100vw - 32px)}.pset label{justify-content:space-between}.pset select{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:4px 8px}.sw{display:flex;gap:8px}.sw button{width:22px;height:22px;border-radius:50%;border:2px solid transparent;padding:0}.sw button.on{border-color:var(--ink)}.pset .btn{width:100%;margin-top:6px}
+.poster.has small,.poster.has b,.poster.has span{display:none}.ox .kr b{max-width:65%}.ox a{color:var(--red)}
+</style>
+<style>vite-error-overlay{display:none!important}html[data-t="light"]{--bg:#f6f3ee;--ink:#17141a;--mut:#6b655c;--panel:#fff;--line:rgba(0,0,0,.14);color-scheme:light}
+html[data-t="light"] header{background:rgba(246,243,238,.9)}
+html[data-t="light"] .bl,html[data-t="light"] .tags span{color:#3a352e}
+html[data-t="light"] .btn.g,html[data-t="light"] #q,html[data-t="light"] .tile{background:rgba(0,0,0,.05)}
+html[data-t="light"] .chip[aria-pressed="true"]{color:#f6f3ee}
+html[data-t="light"] .panel,html[data-t="light"] .pset{box-shadow:0 20px 50px rgba(0,0,0,.15)}
+html[data-t="light"] .adv select,html[data-t="light"] .pset select{background:#fff}
+html[data-m="1"] *{animation:none!important;transition:none!important}
+.facts{display:none}
+.kun{margin:0 0 18px;border:1px solid var(--line);border-radius:10px;overflow:hidden}.kun h4{margin:0;padding:10px 14px;font:600 .95rem var(--serif);border-bottom:1px solid var(--line)}.kr{display:flex;justify-content:space-between;gap:12px;padding:8px 14px;border-bottom:1px solid var(--line);font-size:.92rem}.kr span{color:var(--mut)}.kr b{text-align:right;font-weight:600}.kn{margin:0;padding:12px 14px;color:var(--mut);font-size:.9rem}
+.pxw,.px{width:calc(72px*var(--pz,1));height:calc(90px*var(--pz,1))}.pxb{bottom:calc(98px*var(--pz,1))}
+.pset{width:max-content;max-width:calc(100vw - 32px)}.pset label{justify-content:space-between}.pset select{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:4px 8px}.sw{display:flex;gap:8px}.sw button{width:22px;height:22px;border-radius:50%;border:2px solid transparent;padding:0}.sw button.on{border-color:var(--ink)}.pset .btn{width:100%;margin-top:6px}
+.poster.has small,.poster.has b,.poster.has span{display:none}.ox .kr b{max-width:65%}.ox a{color:var(--red)}
+</style><script>(function(){new MutationObserver(function(m){m.forEach(function(r){r.addedNodes.forEach(function(n){if(n.tagName&&n.tagName.toLowerCase()==='vite-error-overlay')n.remove()})})}).observe(document.documentElement,{childList:true,subtree:true})})()</script>
+
+
+<meta name="weinc-version" content="da874fc84d965e11">
+    <meta property="og:description" content="Imported page: Perde Arkası" />
+      <meta property="og:title" content="Perde Arkası" />
+      <meta property="og:image" content="https://perde-arkasi.weinc.app/_share-image" />
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:image" content="https://perde-arkasi.weinc.app/_share-image" />
+  <style id="site-base-usability">@media (max-width:640px){header a,nav a,footer li a{display:inline-flex;align-items:center;min-height:44px}button,[role=button],input[type=submit],input[type=button],select{min-height:44px}input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px}.text-\[8px\],.text-\[9px\],.text-\[10px\],.text-\[11px\]{font-size:12px!important}}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}</style>
+<script>window.__SITE_FORMS={"baseUrl":"https://my.we.inc","siteId":"b1d1fdf1-e067-480c-8b57-0209b2316571","signatures":{"contact":"a23af41ce5316037adc0044bc26feb3404aadc2dab66bd91796a9ee82971ca7c","newsletter":"468ef1106b52c45130181bd5c3a0d9e15da221532a12ef22fa0cb1c488c21915","waitlist":"a9a34f80bdbde2c78c9408bfcd23c7d82ec62b229d433857075c4f49e1497ff0","booking":"318c2e36825cda6636180e458dd51395a16ea4c66cfb498634112b0018278e01","quote":"b144b69b50210331b9e8b68fd5f1bb3aa3be8bb34540b04e63fea01bbb1703f0","inquiry":"3312437dac67e4d381d7f66fb8ffd38a224ff77778843fd582b4194a564649b8","subscribe":"64f96c2a6bb30fd390dd8a44b2b7e62b18d0538fea1e6c7bf9ab45aebb7538b7","signup":"6b902fd06b8a609b5beaf9dc193fc9d6f9961d880d64337d98f2fe0612d5a337"}};window.__SITE_FORM_SIGNATURES={"contact":"a23af41ce5316037adc0044bc26feb3404aadc2dab66bd91796a9ee82971ca7c","newsletter":"468ef1106b52c45130181bd5c3a0d9e15da221532a12ef22fa0cb1c488c21915","waitlist":"a9a34f80bdbde2c78c9408bfcd23c7d82ec62b229d433857075c4f49e1497ff0","booking":"318c2e36825cda6636180e458dd51395a16ea4c66cfb498634112b0018278e01","quote":"b144b69b50210331b9e8b68fd5f1bb3aa3be8bb34540b04e63fea01bbb1703f0","inquiry":"3312437dac67e4d381d7f66fb8ffd38a224ff77778843fd582b4194a564649b8","subscribe":"64f96c2a6bb30fd390dd8a44b2b7e62b18d0538fea1e6c7bf9ab45aebb7538b7","signup":"6b902fd06b8a609b5beaf9dc193fc9d6f9961d880d64337d98f2fe0612d5a337"};</script>
+<script>window.__SITE_APP_AI={"baseUrl":"https://my.we.inc","projectId":"b1d1fdf1-e067-480c-8b57-0209b2316571","signature":"97bd41b6a6e65ec70a92f012a3787c50f62dd33316d6e67a20d0b031b2e51f52"};</script>
+<!-- weinc-creator-jsonld --><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","creator":{"@type":"Organization","name":"WeInc","url":"https://we.inc"}}</script>
+<!--site-page-titles--><script>(function () {
+  if (typeof window === "undefined" || window.__sitePageTitles || window["__we" + "incPageTitles"]) return;
+  window.__sitePageTitles = 1;
+  var BRAND = "Perde Arkası";
+  var landing = location.pathname;
+  var landTitle = document.title;
+  var descEl = function () { return document.querySelector('meta[name="description"]'); };
+  var landDesc = descEl() ? descEl().getAttribute("content") : null;
+  var lastSet = null;
+  function text(el) { return el ? (el.textContent || "").replace(/\s+/g, " ").trim() : ""; }
+  function first(sel, min) {
+    var root = document.getElementById("root") || document.body;
+    var els = root.querySelectorAll(sel);
+    for (var i = 0; i < els.length; i++) { var t = text(els[i]); if (t.length >= min) return t; }
+    return "";
+  }
+  function apply(before) {
+    try {
+      var d = descEl();
+      if (location.pathname === landing) {
+        if (document.title === before || document.title === lastSet) document.title = landTitle;
+        if (d && landDesc !== null) d.setAttribute("content", landDesc);
+        return;
+      }
+      if (document.title !== before && document.title !== lastSet) return; // the app set its own
+      var h = first("h1", 2) || first("h2", 2);
+      if (!h) return;
+      if (h.length > 60) h = h.slice(0, 57).replace(/\s+\S*$/, "") + "\u2026";
+      var t = !BRAND || h.toLowerCase().indexOf(BRAND.toLowerCase()) !== -1 ? h : h + " | " + BRAND;
+      document.title = t; lastSet = t;
+      var p = first("p", 50);
+      if (d && p) d.setAttribute("content", p.length <= 158 ? p : p.slice(0, 155).replace(/\s+\S*$/, "") + "\u2026");
+    } catch (e) {}
+  }
+  function changed() {
+    var before = document.title;
+    setTimeout(function () { apply(before); }, 400);
+    setTimeout(function () { apply(before); }, 1500);
+  }
+  ["pushState", "replaceState"].forEach(function (k) {
+    var orig = history[k];
+    if (typeof orig !== "function") return;
+    history[k] = function () {
+      var from = location.pathname;
+      var r = orig.apply(this, arguments);
+      if (location.pathname !== from) changed();
+      return r;
+    };
+  });
+  window.addEventListener("popstate", changed);
+})();</script><!--/site-page-titles-->
+    <!--weinc-google-->
+    <meta name="google-site-verification" content="id9xmmicRRPj7lAmcYtFn2MEpnGgalEtDsFw4znen-M" />
+    <!--/weinc-google-->
+    <meta property="og:url" content="https://perde-arkasi.weinc.app/" />
+</head>
+<body>
+<header><button class="logo" id="lg" type="button">Perde<em>Arkası</em></button><input id="q" type="search" placeholder="Film, dizi, yönetmen ara…" aria-label="Ara"><nav><button class="btn g s" id="ls" type="button">Listem (<span id="lc">0</span>)</button><button class="btn s" id="on" type="button">Bana öner</button></nav></header>
+<main id="v"></main>
+<footer>Perde Arkası · Puanlar yaklaşık IMDb değerleridir. Afiş ve ek bilgiler OMDb API üzerinden gelir.</footer>
+<script>
+(function(){
+var G={D:"Dram",K:"Komedi",A:"Aksiyon",H:"Korku",B:"Bilim kurgu",R:"Romantik",N:"Animasyon",G:"Gerilim"},
+M={1:"Neşeli",2:"Duygusal",3:"Heyecanlı",4:"Düşündürücü",5:"Gergin",6:"Rahatlatıcı"},
+HUE={D:215,K:38,A:12,H:350,B:195,R:330,N:150,G:265},IMG={};
+var RAW=`Hababam Sınıfı|1975|8.0|F|1|K|16|Ertem Eğilmez|87 dk|Yatılı okulun asi öğrencileri ve Mahmut Hoca.
+Eşkıya|1996|8.0|F|1|DA|24|Yavuz Turgul|128 dk|Yaşlı bir eşkıya İstanbul’da hesaplaşmaya gelir.
+Babam ve Oğlum|2005|8.2|F|1|D|2|Çağan Irmak|108 dk|Bir babanın oğluyla son yıllarının hikâyesi.
+Organize İşler|2005|8.0|F|1|K|1|Yılmaz Erdoğan||Üç beceriksiz dolandırıcının büyük planı.
+G.O.R.A.|2004|8.0|F|1|KB|13|Ömer Faruk Sorak|127 dk|Halıcı Arif’i uzaylılar kaçırır.
+Kış Uykusu|2014|8.1|F|1|D|4|Nuri Bilge Ceylan|196 dk|Anadolu’da bir otelci kendi içiyle yüzleşir.
+Bir Zamanlar Anadolu’da|2011|7.8|F|1|DG|45|Nuri Bilge Ceylan|157 dk|Bir cesedi arayan uzun bir gece yolculuğu.
+Ayla|2017|8.3|F|1|D|2|Can Ulkay|125 dk|Kore’de bir çavuşla küçük bir kızın bağı.
+Vizontele|2001|7.5|F|1|K|12|Yılmaz Erdoğan|110 dk|Küçük bir kasabaya ilk televizyon gelir.
+Selvi Boylum Al Yazmalım|1977|8.3|F|1|DR|2|Atıf Yılmaz||Bir şoför, bir kadın ve bir sevgi üçgeni.
+Leyla ile Mecnun|2011|8.5|D|1|K|1|||Bir grup arkadaşın absürt İstanbul günlükleri.
+Behzat Ç.|2010|8.3|D|1|GD|5|Emrah Serbes|4 sezon|İsyankâr bir komiserin Ankara’daki dosyaları.
+Avrupa Yakası|2004|8.1|D|1|K|16|||Bir apartmanın komşuluk komedisi.
+Ezel|2009|8.9|D|1|GD|35|||Hapisten çıkan bir adamın intikam planı.
+Bir Başkadır|2020|8.1|D|1|D|24|Berkun Oya|8 bölüm|Bir terapistin ve hastalarının iç dünyası.
+Şahsiyet|2018|8.6|D|1|G|5|||Eski bir savcı seri cinayetleri çözmeye çalışır.
+Parasite|2019|8.5|F|0|DG|45|Bong Joon-ho|132 dk|Yoksul bir aile zengin bir eve sızar.
+Inception|2010|8.8|F|0|BA|34|Christopher Nolan|148 dk|Rüyalara fikir yerleştiren bir hırsız.
+Interstellar|2014|8.7|F|0|BD|24|Christopher Nolan|169 dk|İnsanlık için yeni bir yuva arayışı.
+The Matrix|1999|8.7|F|0|BA|34|Lana ve Lilly Wachowski|136 dk|Gerçeklik sandığın şey bir simülasyon olabilir.
+Blade Runner 2049|2017|8.0|F|0|BD|45|Denis Villeneuve|164 dk|Bir replikant avcısı karanlık bir sırrı çözer.
+The Dark Knight|2008|9.0|F|0|AG|35|Christopher Nolan|152 dk|Batman, Joker’in kaosuna karşı.
+Gladiator|2000|8.5|F|0|AD|3|Ridley Scott|155 dk|İhanete uğrayan general arenada intikam arar.
+John Wick|2014|7.4|F|0|AG|3|Chad Stahelski|101 dk|Köpeği için yeraltını yakan emekli tetikçi.
+Mad Max: Fury Road|2015|8.1|F|0|AB|3|George Miller|120 dk|Çölde durmayan bir kaçış ve kovalamaca.
+Whiplash|2014|8.5|F|0|D|35|Damien Chazelle|106 dk|Genç bir davulcu ve acımasız hocası.
+Prisoners|2013|8.1|F|0|GD|5|Denis Villeneuve|153 dk|Kızı kaçırılan bir baba işi kendi eline alır.
+Pulp Fiction|1994|8.9|F|0|GK|3|Quentin Tarantino|154 dk|Los Angeles’ta iç içe geçen suç hikâyeleri.
+The Shawshank Redemption|1994|9.3|F|0|D|24|Frank Darabont|142 dk|Hapishanede kurulan umut dolu bir dostluk.
+Forrest Gump|1994|8.8|F|0|DR|26|Robert Zemeckis|142 dk|Saf bir adamın şaşırtıcı hayat yolculuğu.
+Amélie|2001|8.3|F|0|KR|16|Jean-Pierre Jeunet|122 dk|Paris’te küçük iyilikler yapan hayalperest bir kız.
+The Grand Budapest Hotel|2014|8.1|F|0|K|16|Wes Anderson|99 dk|Efsane bir otel görevlisinin renkli macerası.
+Eternal Sunshine of the Spotless Mind|2004|8.3|F|0|RB|24|Michel Gondry|108 dk|Bir çift acılı anılarını sildirir.
+Before Sunrise|1995|8.1|F|0|R|26|Richard Linklater|101 dk|Viyana’da bir geceye sığan tanışma.
+La La Land|2016|8.0|F|0|RD|12|Damien Chazelle|128 dk|Müzikli bir aşk ve hayal hikâyesi.
+Titanic|1997|7.9|F|0|RD|2|James Cameron|195 dk|Batan geminin güvertesinde yasak bir aşk.
+Casablanca|1942|8.5|F|0|RD|2|Michael Curtiz|102 dk|Savaşın ortasında hüzünlü bir aşk.
+The Intouchables|2011|8.5|F|0|KD|126|Olivier Nakache, Éric Toledano|112 dk|Felçli bir milyoner ve neşeli bakıcısı.
+Back to the Future|1985|8.5|F|0|BK|13|Robert Zemeckis|116 dk|Zamanda geriye giden genç ailesini buluşturur.
+Psycho|1960|8.5|F|0|HG|5|Alfred Hitchcock|109 dk|Issız bir motelde unutulmaz bir sır.
+Alien|1979|8.5|F|0|HB|5|Ridley Scott|117 dk|Uzay gemisinde ölümcül bir yolcu.
+The Shining|1980|8.4|F|0|H|5|Stanley Kubrick|146 dk|Kışın kapanan otelde akıl sınırı.
+Get Out|2017|7.7|F|0|HG|54|Jordan Peele|104 dk|Sevgilisinin ailesinde ters giden bir hafta sonu.
+Hereditary|2018|7.3|F|0|H|5|Ari Aster|127 dk|Bir ailede yas ve korkunun iç içe geçişi.
+A Quiet Place|2018|7.5|F|0|HB|5|John Krasinski|90 dk|Sese tepki veren yaratıklara karşı sessiz hayat.
+Spirited Away|2001|8.6|F|0|N|2|Hayao Miyazaki|125 dk|Ruhlar dünyasında kaybolan küçük bir kız.
+Coco|2017|8.4|F|0|N|2|Lee Unkrich|105 dk|Ölüler Diyarı’nda aile sırrını arayan çocuk.
+Spider-Man: Into the Spider-Verse|2018|8.4|F|0|NA|13|Bob Persichetti ve ekibi|117 dk|Birden çok Örümcek Adam bir araya gelir.
+The Godfather|1972|9.2|F|0|DG|4|Francis Ford Coppola|175 dk|Bir mafya ailesinde güç ve sadakat.
+Fight Club|1999|8.8|F|0|DG|4|David Fincher|139 dk|Uykusuz bir çalışan yeraltı dövüş kulübüne düşer.
+Se7en|1995|8.6|F|0|GD|5|David Fincher|127 dk|Yedi ölümcül günahı cinayete çeviren katil.
+Oppenheimer|2023|8.3|F|0|D|4|Christopher Nolan|180 dk|Atom bombasını yapan bilim insanının hikâyesi.
+Dune|2021|8.0|F|0|BA|3|Denis Villeneuve|155 dk|Çöl gezegeninde bir gencin kaderi.
+Up|2009|8.3|F|0|NK|26|Pete Docter|96 dk|Yaşlı bir adam evini balonlarla uçurur.
+The Truman Show|1998|8.2|F|0|DK|4|Peter Weir|103 dk|Hayatı bir televizyon programı olan adam.
+Shutter Island|2010|8.2|F|0|G|54|Martin Scorsese|138 dk|Ruh hastaları adasında kaybolan bir ajan.
+Joker|2019|8.4|F|0|DG|45|Todd Phillips|122 dk|Toplumun dışladığı komedyenin dönüşümü.
+Breaking Bad|2008|9.5|D|0|GD|5||5 sezon|Kimya öğretmeni uyuşturucu imparatorluğu kurar.
+Dark|2017|8.7|D|0|BG|45||3 sezon|Kaybolan çocuklar ve zamanda bir kasaba.
+The Office (US)|2005|9.0|D|0|K|16||9 sezon|Bir ofis çalışanlarının komik günleri.
+Ted Lasso|2020|8.8|D|0|KD|16||3 sezon|Amerikalı koç İngiliz futbol takımını çalıştırır.
+Chernobyl|2019|9.3|D|0|DG|45|Craig Mazin|5 bölüm|Nükleer felaketin gerçek hikâyesi.
+Fleabag|2016|8.7|D|0|KD|24||2 sezon|Keskin zekâlı bir kadının dağınık hayatı.
+Avatar: The Last Airbender|2005|9.3|D|0|NA|13||3 sezon|Son Hava Bükücü dünyayı kurtarmaya çalışır.
+Stranger Things|2016|8.7|D|0|BH|35||5 sezon|Küçük bir kasabada gizemli bir paralel dünya.
+The Haunting of Hill House|2018|8.6|D|0|H|25|Mike Flanagan|1 sezon|Perili evde büyüyen kardeşlerin hikâyesi.
+Game of Thrones|2011|9.2|D|0|AD|35||8 sezon|Demir Taht için kıyasıya savaş.
+Black Mirror|2011|8.7|D|0|BG|45|Charlie Brooker||Teknolojinin karanlık yüzünü anlatan bağımsız bölümler.
+Sherlock|2010|9.1|D|0|G|35||4 sezon|Çağdaş Londra’da dahi bir dedektif.
+Friends|1994|8.9|D|0|KR|16||10 sezon|New York’ta altı arkadaşın hayatı.
+Peaky Blinders|2013|8.8|D|0|GD|35||6 sezon|Birmingham’da bir çete ailesinin yükselişi.
+The Last of Us|2023|8.7|D|0|BD|25||2 sezon|Salgın sonrası bir kız çocuğunu taşıyan adam.
+Better Call Saul|2015|8.9|D|0|GD|4||6 sezon|Bir avukatın yavaş yavaş dönüşümü.
+Money Heist|2017|8.2|D|0|AG|3||5 sezon|Bir ekip İspanya’nın darphanesini soyar.
+Squid Game|2021|8.0|D|0|GD|53||3 sezon|Borçlu insanlar ölümcül oyunlarda yarışır.
+Brooklyn Nine-Nine|2013|8.4|D|0|K|16||8 sezon|Bir karakolun komik polisleri.
+Tosun Paşa|1976|8.2|F|1|K|1|Kartal Tibet||Kemal Sunal’ın en sevilen Yeşilçam komedilerinden biri.
+Hababam Sınıfı Sınıfta Kaldı|1976|8.1|F|1|K|1|Ertem Eğilmez||Hababam sınıfı yeni maceralarla geri döner.
+Yol|1982|8.0|F|1|D|24|Şerif Gören||Hapisten izinli beş mahkûmun Türkiye yolculuğu.
+Uzak|2002|7.6|F|1|D|4|Nuri Bilge Ceylan|110 dk|İstanbul’da iki akraba arasındaki sessiz mesafe.
+Ahlat Ağacı|2018|7.7|F|1|D|4|Nuri Bilge Ceylan|188 dk|Yazar olmak isteyen genç baba ocağına döner.
+Kurak Günler|2022|7.3|F|1|DG|5|Emin Alper||Bir savcı, kuraklık yaşayan kasabada su krizine düşer.
+Sevmek Zamanı|1965|7.7|F|1|DR|2|Metin Erksan||Bir ressam hayalindeki kadına benzeyen birine tutulur.
+Yahşi Batı|2009|7.3|F|1|KA|1|Ömer Faruk Sorak||Osmanlı elçileri Vahşi Batı’da şaşkın maceralara atılır.
+Çocuklar Duymasın|2002|8.5|D|1|K|1|||Bir ailenin kaosla dolu günlük hayatı.
+Çukur|2017|7.7|D|1|AG|35||4 sezon|Çukur mahallesinde bir ailenin hâkimiyet mücadelesi.
+Diriliş: Ertuğrul|2014|7.9|D|1|AD|3||5 sezon|Bir Türkmen beyi ve boyunun mücadelesi.
+Muhteşem Yüzyıl|2011|7.6|D|1|DR|35||4 sezon|Kanuni dönemi sarayında aşk ve iktidar.
+Aşk-ı Memnu|2008|7.9|D|1|DR|2||2 sezon|Zengin bir ailede yasak aşk ve hırs.
+Kurtlar Vadisi|2003|7.1|D|1|AG|35||5 sezon|Bir ajan mafya dünyasına sızar.
+Seksenler|2012|8.0|D|1|K|126||6 sezon|1980’lerde bir mahallenin nostaljik hikâyesi.
+Kuruluş: Osman|2019|7.5|D|1|AD|3||6 sezon|Osman Bey’in beylikten devlete uzanan yolu.
+Mucize Doktor|2019|7.8|D|1|D|2||2 sezon|Sıra dışı yetenekli genç bir doktorun hastane hayatı.
+Schindler’s List|1993|9.0|F|0|D|24|Steven Spielberg|195 dk|Bir işadamı yüzlerce Yahudi’yi kurtarır.
+12 Angry Men|1957|9.0|F|0|DG|4|Sidney Lumet|96 dk|Bir jüri odasında tek bir karşı oy.
+The Lord of the Rings: The Fellowship of the Ring|2001|8.9|F|0|AD|3|Peter Jackson|178 dk|Bir yüzüğü yok etmek için yola çıkan topluluk.
+The Empire Strikes Back|1980|8.7|F|0|BA|3|Irvin Kershner|124 dk|İsyancılar İmparatorluğun karşı saldırısıyla sarsılır.
+Goodfellas|1990|8.7|F|0|GD|3|Martin Scorsese|145 dk|Bir mafya mensubunun yükselişi ve çöküşü.
+One Flew Over the Cuckoo’s Nest|1975|8.7|F|0|D|24|Milos Forman|133 dk|Akıl hastanesinde sisteme başkaldıran bir adam.
+Léon: The Professional|1994|8.5|F|0|AG|35|Luc Besson|110 dk|Bir tetikçi ile komşu kızın beklenmedik bağı.
+The Silence of the Lambs|1991|8.6|F|0|GH|5|Jonathan Demme|118 dk|Genç bir ajan seri katilin zihnine girer.
+Saving Private Ryan|1998|8.6|F|0|AD|3|Steven Spielberg|169 dk|Bir askeri cepheden geri getirme görevi.
+The Green Mile|1999|8.6|F|0|D|2|Frank Darabont|189 dk|İdam koğuşunda doğaüstü bir mahkûm.
+Life Is Beautiful|1997|8.6|F|0|DK|2|Roberto Benigni|116 dk|Bir baba savaşı oğluna oyun gibi anlatır.
+The Pianist|2002|8.5|F|0|D|2|Roman Polanski|150 dk|Varşova’da hayatta kalmaya çalışan bir piyanist.
+Django Unchained|2012|8.4|F|0|AD|3|Quentin Tarantino|165 dk|Özgürleşen bir köle bir ödül avcısıyla çalışır.
+The Prestige|2006|8.5|F|0|G|45|Christopher Nolan|130 dk|İki sihirbaz arasında ölümcül rekabet.
+Memento|2000|8.4|F|0|G|45|Christopher Nolan|113 dk|Kısa süreli belleğe sahip bir adamın intikamı.
+The Departed|2006|8.5|F|0|GA|5|Martin Scorsese|151 dk|Bir polis ve bir köstebek birbirini avlar.
+Gone Girl|2014|8.1|F|0|G|5|David Fincher|149 dk|Karısı kaybolan adam şüphe altında kalır.
+Her|2013|8.0|F|0|RB|24|Spike Jonze|126 dk|Bir adam yapay zekâ asistanına âşık olur.
+Good Will Hunting|1997|8.3|F|0|D|24|Gus Van Sant|126 dk|Dâhi bir temizlikçi ve terapisti.
+The Wolf of Wall Street|2013|8.2|F|0|KD|3|Martin Scorsese|180 dk|Bir borsacının aşırı yükselişi ve çöküşü.
+Inglourious Basterds|2009|8.4|F|0|AG|3|Quentin Tarantino|153 dk|Nazi işgalinde bir grup intikamcı.
+Gravity|2013|7.7|F|0|BG|35|Alfonso Cuarón|91 dk|Uzayda yalnız kalan astronotun hayatta kalma savaşı.
+Arrival|2016|7.9|F|0|BD|4|Denis Villeneuve|116 dk|Uzaylılarla iletişim kurmaya çalışan dilbilimci.
+Top Gun: Maverick|2022|8.2|F|0|A|3|Joseph Kosinski|130 dk|Usta pilot genç pilotları zorlu göreve hazırlar.
+Everything Everywhere All at Once|2022|7.8|F|0|BK|134|Daniels|139 dk|Sıradan bir kadın çoklu evrenleri kurtarmak zorunda.
+The Social Network|2010|7.8|F|0|D|4|David Fincher|120 dk|Facebook’un kuruluşu ve ardından kopan fırtına.
+Finding Nemo|2003|8.2|F|0|NK|1|Andrew Stanton|100 dk|Kaybolan oğlunu arayan bir palyaço balığı.
+The Lion King|1994|8.5|F|0|ND|2|Roger Allers, Rob Minkoff|88 dk|Genç bir aslan tahtını geri almak için döner.
+WALL·E|2008|8.4|F|0|NB|26|Andrew Stanton|98 dk|Terk edilmiş Dünya’da yalnız bir çöp robotu.
+Inside Out|2015|8.1|F|0|NK|2|Pete Docter|95 dk|Bir kızın duyguları kafasının içinde yaşar.
+Princess Mononoke|1997|8.3|F|0|NA|2|Hayao Miyazaki|134 dk|Doğa ile insanlar arasında bir savaş.
+My Neighbor Totoro|1988|8.1|F|0|NK|6|Hayao Miyazaki|86 dk|İki kız kardeş ve orman ruhu Totoro.
+Your Name|2016|8.4|F|0|NR|2|Makoto Shinkai|106 dk|Birbirinin bedeninde uyanan iki genç.
+Taxi Driver|1976|8.2|F|0|DG|45|Martin Scorsese|114 dk|Geceleri New York’ta taksi süren yalnız adam.
+The Notebook|2004|7.8|F|0|RD|2|Nick Cassavetes|123 dk|Yıllara direnen bir aşk hikâyesi.
+Notting Hill|1999|7.2|F|0|RK|16|Roger Michell|124 dk|Sıradan bir kitapçı ünlü bir oyuncuyla tanışır.
+The Conjuring|2013|7.5|F|0|H|5|James Wan|112 dk|Perili bir çiftlik evinde iki doğaüstü araştırmacı.
+Midsommar|2019|7.1|F|0|H|45|Ari Aster|148 dk|Bir İsveç köyünde masum görünen bir festival.
+Train to Busan|2016|7.6|F|0|HA|35|Yeon Sang-ho|118 dk|Bir tren yolculuğunda zombi salgını.
+Rick and Morty|2013|9.1|D|0|NBK|13||8 sezon|Deli bilim insanı ve torunu evrenler arasında gezer.
+The Wire|2002|9.3|D|0|GD|45||5 sezon|Baltimore’da polisler ve uyuşturucu çeteleri.
+The Sopranos|1999|9.2|D|0|GD|45||6 sezon|Bir mafya babası terapiye gider.
+Band of Brothers|2001|9.4|D|0|AD|24||10 bölüm|İkinci Dünya Savaşı’nda bir bölüğün hikâyesi.
+Fargo|2014|8.9|D|0|GK|5||5 sezon|Küçük kasabalarda tuhaf suçlar.
+True Detective|2014|8.9|D|0|GD|5||4 sezon|İki dedektif karanlık bir davanın peşinde.
+Mindhunter|2017|8.6|D|0|GD|45||2 sezon|FBI ajanları seri katillerin zihnini inceler.
+Succession|2018|8.8|D|0|D|45||4 sezon|Bir medya imparatorluğunda aile savaşı.
+Severance|2022|8.7|D|0|BG|45||2 sezon|Çalışanların iş ve özel hayat anıları ayrılır.
+The Bear|2022|8.6|D|0|D|35||4 sezon|Genç bir şef ailesinin dükkânını toparlamaya çalışır.
+Arcane|2021|9.0|D|0|NA|35||2 sezon|İki kız kardeş savaşın ortasında ayrı yollara düşer.
+Mr. Robot|2015|8.5|D|0|GB|45||4 sezon|Bir siber güvenlik mühendisi hacker grubuna katılır.
+Westworld|2016|8.5|D|0|BD|45||4 sezon|Robotlarla dolu tema parkında bilinçlenme.
+The Mandalorian|2019|8.6|D|0|BA|3||3 sezon|Yalnız bir ödül avcısı ve gizemli bir çocuk.
+The Boys|2019|8.7|D|0|AG|3||5 sezon|Süper kahramanlara karşı sıradan insanlar.
+Ozark|2017|8.5|D|0|GD|5||4 sezon|Para aklayan bir aile Ozark’a taşınır.
+Lupin|2021|7.5|D|0|GA|3||3 sezon|Zarif bir hırsız babasının intikamını alır.
+Gilmore Girls|2000|8.2|D|0|KD|26||7 sezon|Küçük kasabada anne ve kızın dostluğu.
+Seinfeld|1989|8.9|D|0|K|16||9 sezon|Dört arkadaşın hiçbir şey hakkındaki komedisi.
+Parks and Recreation|2009|8.6|D|0|K|16||7 sezon|Küçük bir belediyede azimli bir yetkili.
+The Crown|2016|8.6|D|0|D|4||6 sezon|İngiliz kraliyet ailesinin on yılları.
+Narcos|2015|8.8|D|0|GD|35||3 sezon|Pablo Escobar’ın yükselişi ve düşüşü.`.split("\n").map(function(l,i){var a=l.split("|");return{id:i,t:a[0],y:+a[1],r:+a[2],k:a[3],tr:a[4]==="1",g:a[5],m:a[6],i:a[7],l:a[8],b:a[9]}});
+var V=document.getElementById("v"),$=function(s){return document.querySelector(s)},LS="perdearkasi-liste",PCT={},F="a",W;
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function btn(x,c,f){var b=el("button",c,x);b.type="button";b.onclick=f;return b}
+var L=[];try{L=JSON.parse(localStorage.getItem(LS)||"[]")}catch(e){}
+var WS={};try{WS=JSON.parse(localStorage.getItem("perdearkasi-izle")||"{}")}catch(e){}
+function wsv(){try{localStorage.setItem("perdearkasi-izle",JSON.stringify(WS))}catch(e){}}
+function ZV(P){var gs={},k=0;Object.keys(WS).forEach(function(i){var s=WS[i];if(s&&s.r>=4&&RAW[i]){k++;RAW[i].g.split("").forEach(function(c){gs[c]=(gs[c]||0)+s.r-3})}});if(!k)return[];return P.filter(function(d){return!(WS[d.id]&&WS[d.id].w)}).map(function(d){var x=0;d.g.split("").forEach(function(c){x+=gs[c]||0});return[x+d.r/10,d]}).filter(function(z){return z[0]>=1}).sort(function(a,b){return b[0]-a[0]}).map(function(z){return z[1]})}
+function izle(d){var b=el("div","kun");b.appendChild(el("h4",0,"İzleme durumum"));var r=el("div","kr"),st=el("div"),wb=btn("","btn g s",function(){var s=WS[d.id]||(WS[d.id]={});s.w=s.w?0:1;wsv();up()});
+ function up(){var s=WS[d.id]||{};wb.textContent=s.w?"İzledim ✓ (geri al)":"İzledim olarak işaretle";[].forEach.call(st.children,function(x,i){x.textContent=(s.r>i)?"★":"☆"})}
+ for(var i=0;i<5;i++)(function(n){var x=btn("☆","",function(){var s=WS[d.id]||(WS[d.id]={});s.r=s.r===n+1?0:n+1;if(s.r)s.w=1;wsv();up()});x.style.cssText="background:0;border:0;font-size:1.5rem;color:#f5c518;padding:0 2px";x.setAttribute("aria-label",(n+1)+" yıldız");st.appendChild(x)})(i);
+ r.appendChild(wb);r.appendChild(st);b.appendChild(r);up();return b}
+function tog(id){var i=L.indexOf(id);i>-1?L.splice(i,1):L.push(id);try{localStorage.setItem(LS,JSON.stringify(L))}catch(e){}cnt()}
+function cnt(){$("#lc").textContent=L.length}
+function go(h){location.hash=h}
+var PD=`3|MV5BYzY3YjA5YzEtZjNhZC00ZDQyLWIxY2MtODBmM2ExNDlkYjBjXkEyXkFqcGdeQXVyNDg4MjkzNDk@
+1|MV5BZjg2YjU5NjEtMjBmMi00YTU5LTk2MTItODEzYjJhMmY2MzcwXkEyXkFqcGdeQXVyMjExNjgyMTc@
+7|MV5BODU3YTkzMGQtNzE4YS00NTQ3LWExYzAtZDRjZWY3ZmQ2NzBiXkEyXkFqcGdeQXVyMzQwMjc0NTU@
+8|MV5BZjVmYTAwYjUtNWI3ZC00YTQzLWE5NmMtYTk3YjExOTI1ZjJmXkEyXkFqcGc@
+4|MV5BMjE0MTY2MDI3NV5BMl5BanBnXkFtZTcwNTc1MzEzMQ@@
+11|MV5BNTIyOTBlZDEtNTkzOC00MTcwLWE4YjktOGRlNGEzYTNmN2Y2XkEyXkFqcGc@
+13|MV5BY2VhYTA5YjMtNDBjZS00NTU3LTk1YWEtZGI0NDcxMTEyYjIyXkEyXkFqcGc@
+16|MV5BYjk1Y2U4MjQtY2ZiNS00OWQyLWI3MmYtZWUwNmRjYWRiNWNhXkEyXkFqcGc@
+17|MV5BMjAxMzY3NjcxNF5BMl5BanBnXkFtZTcwNTI5OTM0Mw@@
+18|MV5BYzdjMDAxZGItMjI2My00ODA1LTlkNzItOWFjMDU5ZDJlYWY3XkEyXkFqcGc@
+19|MV5BN2NmN2VhMTQtMDNiOS00NDlhLTliMjgtODE2ZTY0ODQyNDRhXkEyXkFqcGc@
+20|MV5BNzA1Njg4NzYxOV5BMl5BanBnXkFtZTgwODk5NjU3MzI@
+21|MV5BMTMxNTMwODM0NF5BMl5BanBnXkFtZTcwODAyMTk2Mw@@
+22|MV5BYWQ4YmNjYjEtOWE1Zi00Y2U4LWI4NTAtMTU0MjkxNWQ1ZmJiXkEyXkFqcGc@
+23|MV5BMTU2NjA1ODgzMF5BMl5BanBnXkFtZTgwMTM2MTI4MjE@
+24|MV5BZDRkODJhOTgtOTc1OC00NTgzLTk4NjItNDgxZDY4YjlmNDY2XkEyXkFqcGc@
+25|MV5BMDFjOWFkYzktYzhhMC00NmYyLTkwY2EtYjViMDhmNzg0OGFkXkEyXkFqcGc@
+26|MV5BMTg0NTIzMjQ1NV5BMl5BanBnXkFtZTcwNDc3MzM5OQ@@
+27|MV5BYTViYTE3ZGQtNDBlMC00ZTAyLTkyODMtZGRiZDg0MjA2YThkXkEyXkFqcGc@
+28|MV5BMDAyY2FhYjctNDc5OS00MDNlLThiMGUtY2UxYWVkNGY2ZjljXkEyXkFqcGc@
+29|MV5BNDYwNzVjMTItZmU5YS00YjQ5LTljYjgtMjY2NDVmYWMyNWFmXkEyXkFqcGc@
+32|MV5BMTY4NzcwODg3Nl5BMl5BanBnXkFtZTcwNTEwOTMyMw@@
+31|MV5BMzM5NjUxOTEyMl5BMl5BanBnXkFtZTgwNjEyMDM0MDE@
+33|MV5BZDZhZmI1ZTUtYWI3NC00NTMwLTk3NWMtNDc0OGNjM2I0ZjlmXkEyXkFqcGc@
+30|MV5BOTNmYzY0MWQtZGZmNy00Y2Y4LWFmMDQtMTZjYTdiYzEwZGQ2XkEyXkFqcGc@
+34|MV5BMDllYjliOTUtMDJjZC00ODIzLWJmNGMtOWI2NzQxMjA2NzdlXkEyXkFqcGc@
+35|MV5BYzYyN2FiZmUtYWYzMy00MzViLWJkZTMtOGY1ZjgzNWMwN2YxXkEyXkFqcGc@
+37|MV5BMTYxNDA3MDQwNl5BMl5BanBnXkFtZTcwNTU4Mzc1Nw@@
+38|MV5BZmM3ZjE0NzctNjBiOC00MDZmLTgzMTUtNGVlOWFlOTNiZDJiXkEyXkFqcGc@
+39|MV5BYjZhMzFiZjItODA3ZC00MmRhLWIzMGYtMmVjOWUwYTA3MTRjXkEyXkFqcGc@
+36|MV5BNWEzN2U1YTYtYTQyMS00NTVkLWE2NGQtZWFlMmM0MDNjMmRiXkEyXkFqcGc@
+41|MV5BNmM5ZThhY2ItOGRjOS00NzZiLWEwYTItNDgyMjFkOTgxMmRiXkEyXkFqcGc@
+40|MV5BN2NhMDk2MmEtZDQzOC00MmY5LThhYzAtMDdjZGFjOGZjMjdjXkEyXkFqcGc@
+42|MV5BMjUxMDQwNjcyNl5BMl5BanBnXkFtZTgwNzcwMzc0MTI@
+43|MV5BNTEyZGQwODctYWJjZi00NjFmLTg3YmEtMzlhNjljOGZhMWMyXkEyXkFqcGc@
+44|MV5BMjI0MDMzNTQ0M15BMl5BanBnXkFtZTgwMTM5NzM3NDM@
+46|MV5BMDIyM2E2NTAtMzlhNy00ZGUxLWI1NjgtZDY5MzhiMDc5NGU3XkEyXkFqcGc@
+45|MV5BNTEyNmEwOWUtYzkyOC00ZTQ4LTllZmUtMjk0Y2YwOGUzYjRiXkEyXkFqcGc@
+48|MV5BNGEwYjgwOGQtYjg5ZS00Njc1LTk2ZGEtM2QwZWQ2NjdhZTE5XkEyXkFqcGc@
+47|MV5BMjMwNDkxMTgzOF5BMl5BanBnXkFtZTgwNTkwNTQ3NjM@
+49|MV5BOTgyOGQ1NDItNGU3Ny00MjU3LTg2YWEtNmEyYjBiMjI1Y2M5XkEyXkFqcGc@
+51|MV5BN2JkMDc5MGQtZjg3YS00NmFiLWIyZmQtZTJmNTM5MjVmYTQ4XkEyXkFqcGc@
+52|MV5BNWIyNmU5MGYtZDZmNi00ZjAwLWJlYjgtZTc0ZGIxMDE4ZGYwXkEyXkFqcGc@
+54|MV5BNzA3ZjZlNzYtMTdjMy00NjMzLTk5ZGYtMTkyYzNiOGM1YmM3XkEyXkFqcGc@
+53|MV5BNmI1ZTc5MWMtMDYyOS00ZDc2LTkzOTAtNjQ4NWIxNjYyNDgzXkEyXkFqcGc@
+55|MV5BN2FjNWExYzEtY2YzOC00YjNlLTllMTQtNmIwM2Q1YzBhOWM1XkEyXkFqcGc@
+56|MV5BNzY3OWQ5NDktNWQ2OC00ZjdlLThkMmItMDhhNDk3NTFiZGU4XkEyXkFqcGc@
+57|MV5BMzU5ZGYzNmQtMTdhYy00OGRiLTg0NmQtYjVjNzliZTg1ZGE4XkEyXkFqcGc@
+58|MV5BMTUzNjQ2MTY5NV5BMl5BanBnXkFtZTgwOTAzNTQxNDM@
+60|MV5BM2ZlYTU0YWUtMzY4OC00N2JkLTk1ZGQtN2UxNWJhMTBkMzM4XkEyXkFqcGc@
+61|MV5BNzU0OTI4YTQtNGQ1ZS00ZjA4LTg3MTMtZjkyZWNjN2RiZDJmXkEyXkFqcGc@
+62|MV5BMjA4MzU5NzQxNV5BMl5BanBnXkFtZTgwOTg3MDA5NzM@
+63|MV5BMDMwMThjYWYtY2Q2OS00OGM2LTlkODQtNDJlZTZmMjAyYmFhXkEyXkFqcGc@
+64|MV5BMjEzMDAxOTUyMV5BMl5BanBnXkFtZTgwNzAxMzYzOTE@
+65|MV5BMTU4NzA4MDEwNF5BMl5BanBnXkFtZTgwMTQxODYzNjM@
+66|MV5BNGYxOGJkMjItZjVkZC00OGEzLWExNjktOTZmNGZhZmRlMTk2XkEyXkFqcGc@
+68|MV5BMjRhZDdjMDYtMTg5Yy00NGI4LWI3ZDgtYjNkNDc4MzJkNDRjXkEyXkFqcGc@
+69|MV5BOTU2YmM5ZjctOGVlMC00YTczLTljM2MtYjhlNGI5YWMyZjFkXkEyXkFqcGc@
+70|MV5BOGM0NGY3ZmItOGE2ZC00OWIxLTk0N2EtZWY4Yzg3ZDlhNGI3XkEyXkFqcGc@
+71|MV5BYWI3ODJlMzktY2U5NC00ZjdlLWE1MGItNWQxZDk3NWNjN2RhXkEyXkFqcGc@
+72|MV5BMTAxOTQ0MjUzMzJeQTJeQWpwZ15BbWU4MDY0NTAxNzMx
+73|MV5BODdiNWI5ZjgtY2RhZi00ODlmLTkyNDEtMzIyMTEyZDE2ZjNjXkEyXkFqcGc@
+74|MV5BMDcxYjg1OTctYmUxZi00ZjhjLWIwNTMtNmI2M2Y4OTU1YWU2XkEyXkFqcGc@
+76|MV5BM2VhZjkxZDAtOTQwMC00Yjk0LTgyOTQtNzQ3YzQ4NGFmOGI5XkEyXkFqcGdeQXVyMjQ2OTI2MzU@
+75|MV5BNzBiODQxZTUtNjc0MC00Yzc1LThmYTMtN2YwYTU3NjgxMmI4XkEyXkFqcGc@
+78|MV5BYTcxODI2OTUtZjkzYS00MDk4LTk5Y2QtMTY4YmJlMzQ4MmE1XkEyXkFqcGc@
+83|MV5BZDlkZjJiZTItZDAxYS00YzAzLTg3ZTMtMWU5OGEwMjI4ODEzXkEyXkFqcGdeQXVyMjExNjgyMTc@
+84|MV5BZDQ2YWVmZjQtYWY2Zi00ZmQ1LWE5ZDctNWJmMTNmOWYwNmJlXkEyXkFqcGc@
+90|MV5BNjgwMTE0YjMtYmZiZS00NDVlLWIzMjMtMDA3OGFmNDQwY2Q5XkEyXkFqcGc@
+88|MV5BMjcwNzRmNmQtMTcxMS00MDE3LTliMTQtMmIyYTE3MTRjNzE3XkEyXkFqcGc@
+89|MV5BMzU1OGYyYzQtZGQzNC00Y2FhLTg2OWUtNWFmMjZjZTZmMWUyXkEyXkFqcGc@
+94|MV5BYjE4NzdmOTYtYjc5Yi00YzBiLWEzNDEtNTgxZGQ2MWVkN2NiXkEyXkFqcGc@
+96|MV5BMTkxNGFlNDktZmJkNC00MDdhLTg0MTEtZjZiYWI3MGE5NWIwXkEyXkFqcGc@
+95|MV5BNzIxMDQ2YTctNDY4MC00ZTRhLTk4ODQtMTVlOWY4NTdiYmMwXkEyXkFqcGc@
+97|MV5BN2E5NzI2ZGMtY2VjNi00YTRjLWI1MDUtZGY5OWU1MWJjZjRjXkEyXkFqcGc@
+98|MV5BYjBkMjgzMzYtNzRiMS00NDc3LWE4YTUtZjYxYjZhNjNhYzhhXkEyXkFqcGc@
+99|MV5BNGRkYTNhOWQtYmI0Ni00MjZhLWJmMzAtMTA2Mjg4NGNiNDU0XkEyXkFqcGc@
+100|MV5BNDdhOGJhYzctYzYwZC00YmI2LWI0MjctYjg4ODdlMDExYjBlXkEyXkFqcGc@
+101|MV5BZGZhZGQ1ZWUtZTZjYS00MDJhLWFkYjctN2ZlYjE5NWYwZDM2XkEyXkFqcGc@
+102|MV5BMTUxMzQyNjA5MF5BMl5BanBnXkFtZTYwOTU2NTY3
+103|MV5BZTBhOGYzZjQtYzE0Mi00MGIwLWE0MWYtNzMxNTM2OTFkM2NjXkEyXkFqcGc@
+105|MV5BMjIyNTQ5NjQ1OV5BMl5BanBnXkFtZTcwODg1MDU4OA@@
+106|MV5BM2Y0YmM5MWYtZTYzNi00ZjU5LTlmOGYtZDQ4ODQyMjAzNjQ2XkEyXkFqcGc@
+104|MV5BMjEwNmEwYjgtNTk3ZC00NjljLTg5ZDctZTY3ZGQwZjRkZmQxXkEyXkFqcGc@
+107|MV5BZmJlNzYxMmMtMzQ2YS00NTM5LWJjMjYtMzRmY2NhNDZkMjE1XkEyXkFqcGdeQXVyNjc5Mjg4Nzc@
+108|MV5BMTI1MTY2OTIxNV5BMl5BanBnXkFtZTYwNjQ4NjY3
+109|MV5BMTk0MDQ3MzAzOV5BMl5BanBnXkFtZTgwNzU1NzE3MjE@
+111|MV5BYzJkNmZiMDEtNjg2Yi00ZDljLWJjZGQtZGFiMTExZjMyMTljXkEyXkFqcGdeQXVyMjQ0NzE0MQ@@
+110|MV5BNjIxYTI3NTYtMDJmMC00Yzk0LWFkOGUtODlkMDdkZTFiNTE4XkEyXkFqcGc@
+112|MV5BMjIxMjgxNTk0MF5BMl5BanBnXkFtZTgwNjIyOTg2MDE@
+113|MV5BODZhMWJlNjYtNDExNC00MTIzLTllM2ItOGQ2NGVjNDQ3MzkzXkEyXkFqcGc@
+114|MV5BNjE5MzYwMzYxMF5BMl5BanBnXkFtZTcwOTk4MTk0OQ@@
+115|MV5BMTExMzU0ODcxNDheQTJeQWpwZ15BbWU4MDE1OTI4MzAy
+116|MV5BMDBkZDNjMWEtOTdmMi00NmExLTg5MmMtNTFlYTJlNWY5YTdmXkEyXkFqcGc@
+117|MV5BOWNmMzAzZmQtNDQ1NC00Nzk5LTkyMmUtNGI2N2NkOWM4MzEyXkEyXkFqcGc@
+118|MV5BMjlkNTE5ZTUtNGEwNy00MGVhLThmZjMtZjU1NDE5Zjk1NDZkXkEyXkFqcGc@
+119|MV5BMTc5NjExNTA5OV5BMl5BanBnXkFtZTYwMTQ0ODY2
+120|MV5BZGRiZDZhZjItM2M3ZC00Y2IyLTk3Y2MtMWY5YjliNDFkZTJlXkEyXkFqcGc@
+121|MV5BMjExMTg5OTU0NF5BMl5BanBnXkFtZTcwMjMxMzMzMw@@
+123|MV5BZTcyN2Y0MDYtMGI1NC00MWQ1LWFhZGMtN2U4NTcxZGYyNjljXkEyXkFqcGc@
+122|MV5BOTgxMDQwMDk0OF5BMl5BanBnXkFtZTgwNjU5OTg2NDE@
+125|MV5BZDUxYzljN2UtNzg0ZC00MTY1LWFhMGEtMWQzMGIzMTgzZTY1XkEyXkFqcGc@
+127|MV5BZjE0ZjgzMzYtMTAxYi00NGMzLThmZDktNzFlMzA2MWRmYWQ0XkEyXkFqcGc@
+126|MV5BZDNhMGYwM2UtMTdlZS00MGQ1LWI2YzAtODY5YWI1MjYyNzRmXkEyXkFqcGc@
+124|MV5BYWM3MDE3YjEtMzIzZC00ODE5LTgxNTItNmUyMTBkM2M2NmNiXkEyXkFqcGc@
+128|MV5BZjY3YWI5OTMtYTdlNy00ZTZiLWEwYjItN2M1MGVkMDM4ZDExXkEyXkFqcGc@
+129|MV5BMTM3NjA1NDMyMV5BMl5BanBnXkFtZTcwMDQzNDMzOQ@@
+130|MV5BMzQxNzQzOTQwM15BMl5BanBnXkFtZTgwMDQ2NTcwODM@
+131|MV5BODA3OTM4NWQtMjU1OS00NzA2LTlhZDAtYjU2YjM5MWUxNTdiXkEyXkFqcGc@
+132|MV5BZGQyZjk2MzMtMTcyNC00NGU3LTlmNjItNDExMWM4ZDFhYmQ2XkEyXkFqcGc@
+133|MV5BYjIxZTMwZmUtOTUzYS00YmU2LWJhNDAtNzA2NDg0NDA0MjVkXkEyXkFqcGc@
+134|MV5BZjYwNWQwOTMtMzYwOS00NTcxLWFhNTYtNGQ4YjdmYTcyNDFkXkEyXkFqcGc@
+135|MV5BYjdlNGJlYjQtMDU2Mi00ZjA1LWEwYzgtYzlmNDM5MmE1ZGUwXkEyXkFqcGc@
+136|MV5BMjMzMTIzMTUwN15BMl5BanBnXkFtZTgwNjE0NTg0MTE@
+137|MV5BYjgwYzA1NWMtNDYyZi00ZGQyLWI5NTktMDYwZjE2OTIwZWEwXkEyXkFqcGc@
+138|MV5BYTk4NDA4MGMtNjliOC00MjExLWI1YzctOTc4NWIxM2I1YjM5XkEyXkFqcGc@
+139|MV5BYTY4YTVkY2QtMjRmOS00YzliLWIxOWQtMTdkOTVkN2UzODNmXkEyXkFqcGc@
+140|MV5BZDI5YzJhODQtMzQyNy00YWNmLWIxMjUtNDBjNjA5YWRjMzExXkEyXkFqcGc@
+141|MV5BMjk2NWI5OTctODcwYy00NGRmLWFmN2YtOTZiNzFiYjVlODBkXkEyXkFqcGc@
+142|MV5BYjA2NzhlMDItNWRmZC00MzRjLWE3ZjAtZjBlZDAwOWY2ODdjXkEyXkFqcGc@
+143|MV5BOTg4NTBiZDAtZTc0YS00NzZlLTg4Y2ItNGQ3M2ZlMDM5MWQzXkEyXkFqcGc@
+145|MV5BNjgxZGM0OWUtZGY1MS00MWRmLTk2N2ItYjQyZTI1OThlZDliXkEyXkFqcGc@
+144|MV5BMjM2MTA5NjIwNV5BMl5BanBnXkFtZTgwNjI2OTMxNTM@
+146|MV5BZjU4OWNiYzQtMzc1NS00NjZlLTgyYTctZWY4ZmEzMTkxYjA4XkEyXkFqcGc@
+147|MV5BZDk1ZTdjOWItNTJmYS00MGIzLThmY2ItZWNiOGY5MzJlNTA5XkEyXkFqcGc@
+150|MV5BMmRjNjZjN2ItN2FkYi00ZDg0LWExN2EtMTU2ODUwNWU1M2NhXkEyXkFqcGc@
+149|MV5BMzM2OGZjMTItNzc2OS00YzA4LWE0ZTUtYzE5NjU0MTIyZjcyXkEyXkFqcGc@
+148|MV5BMzk4MTc0NWUtZjk3Mi00ODkzLTlkYjItOWRhMTc5MmRiNjI0XkEyXkFqcGc@
+152|MV5BODcyODZlZDMtZGE0Ni00NjBhLWJlYTAtZDdlNWY3MzkwMGVhXkEyXkFqcGc@
+151|MV5BNDlhMzAwNTAtNTk2NS00MTdkLWE3ZjAtMDU0MTFiYmU2ZTc0XkEyXkFqcGc@
+153|MV5BNzQwOTcwMzIwN15BMl5BanBnXkFtZTgwMjYxMTA0NjE@
+/*PO*/`,PO={};PD.split("\n").forEach(function(l){var a=l.split("|");if(a[1])PO[a[0]]="https://m.media-amazon.com/images/M/"+a[1]+"._V1_SX300.jpg"});
+function afisKontrol(){V.appendChild(el("h2","vt","Afiş listesi oluşturucu"));
+ var pr=el("p","kn","Başlıyor…"),ta=document.createElement("textarea"),i=0,n=0,out=[],miss=[],run=0;
+ ta.readOnly=true;ta.onclick=function(){ta.select()};ta.style.cssText="width:100%;height:320px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px;font:12px monospace";
+ V.appendChild(pr);V.appendChild(ta);
+ function g(d,y){return fetch("https://www.omdbapi.com/?apikey=c62cc589&type="+(d.k==="F"?"movie":"series")+"&t="+encodeURIComponent(d.t)+(y?"&y="+d.y:"")).then(function(r){return r.json()})}
+ function fin(){if(--run>0)return;ta.value=out.join("\n")+"\n"+miss.join("\n");pr.textContent="Bitti: "+out.length+" afiş bulundu, "+miss.length+" yapım bulunamadı. Kutuya bir kez tıklayıp tüm metni seçin ve kopyalayın."}
+ function one(){var d=RAW[i++];if(!d){fin();return}
+  g(d,1).then(function(o){return o.Response==="False"?g(d,0):o}).then(function(o){var m=o&&o.Poster&&/images\/M\/(.+?)\._V1_/.exec(o.Poster);if(m)out.push(d.id+"|"+m[1]);else miss.push("#"+d.id+"|"+d.t+(o&&o.Error&&!/not found/i.test(o.Error)?"|"+o.Error:""));n++;pr.textContent=n+" / "+RAW.length+" işlendi…"}).catch(function(){miss.push("#"+d.id+"|"+d.t+"|hata")}).then(one)}
+ for(var k=0;k<4;k++){run++;one()}}
+function poster(d,c){var p=el("div","poster"+(c?" "+c:"")),h=HUE[d.g[0]];
+ p.style.background=(IMG[d.id]?"url("+IMG[d.id]+") center/cover,":"")+"linear-gradient(160deg,hsl("+h+" 55% 32%),hsl("+(h+20)+" 60% 9%))";
+ p.appendChild(el("small",0,G[d.g[0]].toUpperCase()));p.appendChild(el("b",0,d.t));p.appendChild(el("span",0,d.y+" · ★ "+d.r.toFixed(1)));if(PO[d.id]){var im=document.createElement("img");im.alt="";im.loading="lazy";im.style.cssText="position:absolute;inset:0;width:100%;height:100%;object-fit:cover";p.style.position="relative";im.onload=function(){p.classList.add("has")};im.onerror=function(){im.remove()};im.src=PO[d.id];p.appendChild(im)}if(WS[d.id]&&WS[d.id].w){var bd=el("i",0,"✓");bd.style.cssText="position:absolute;top:6px;right:6px;background:var(--red);color:#fff;border-radius:50%;width:20px;height:20px;font:700 12px/20px sans-serif;text-align:center;font-style:normal;z-index:2";p.style.position="relative";p.appendChild(bd)}return p}
+function card(d){var b=el("button","card");b.type="button";b.appendChild(poster(d));b.onclick=function(){go("yapim-"+d.id)};return b}
+function meta(d){var m=el("div","meta");m.appendChild(el("span","imdb","IMDb "+d.r.toFixed(1)));m.appendChild(el("span",0,(d.k==="F"?"Film":"Dizi")+" · "+d.y+(d.l?" · "+d.l:"")));return m}
+function grid(list){if(!list.length){V.appendChild(el("p","empty","Sonuç bulunamadı."));return}var g=el("div","grid");list.forEach(function(d){g.appendChild(card(d))});V.appendChild(g)}
+function cp(b){var u=location.href,o=b.textContent;function ok(m){b.textContent=m;setTimeout(function(){b.textContent=o},1800)}
+ try{navigator.clipboard.writeText(u).then(function(){ok("Bağlantı kopyalandı")},function(){ok("Adres çubuğundan kopyala")})}catch(e){ok("Adres çubuğundan kopyala")}}
+var FL=[["a","Hepsi"],["F","Film"],["D","Dizi"],["t","Türk yapımı"]];
+function fl(d){return F==="a"||(F==="t"?d.tr:d.k===F)}
+function has(d,k,c){return d[k].indexOf(c)>-1}
+function home(){
+ var tp=RAW.filter(function(d){return d.r>=8.3}),h=tp[new Date().getDate()%tp.length],s=el("section","hero"),t=el("div");
+ t.appendChild(el("p","kick","Bu akşamın önerisi"));t.appendChild(el("h1",0,h.t));t.appendChild(meta(h));t.appendChild(el("p","bl",h.b));
+ var a=el("div","acts");a.appendChild(btn("Detayları gör","btn",function(){go("yapim-"+h.id)}));a.appendChild(btn("Bana öner","btn g",function(){go("oner")}));t.appendChild(a);
+ s.appendChild(t);s.appendChild(poster(h,"big"));V.appendChild(s);
+ var c=el("div","chips");FL.forEach(function(f){var b=btn(f[1],"chip",function(){F=f[0];var y=window.scrollY;route();window.scrollTo(0,y)});b.setAttribute("aria-pressed",String(F===f[0]));c.appendChild(b)});V.appendChild(c);
+ var P=RAW.filter(fl).sort(function(x,y){return y.r-x.r});
+ [["Zevkine göre",ZV(P)],["En yüksek puanlılar",P],["Türk yapımı",P.filter(function(d){return d.tr})],["Korku ve gerilim",P.filter(function(d){return has(d,"g","H")||has(d,"g","G")})],["Komedi",P.filter(function(d){return has(d,"g","K")})],["Bilim kurgu",P.filter(function(d){return has(d,"g","B")})],["Duygusal hikâyeler",P.filter(function(d){return has(d,"m","2")})],["Aksiyon",P.filter(function(d){return has(d,"g","A")})],["Animasyon",P.filter(function(d){return has(d,"g","N")})]].forEach(function(r){
+  if(r[1].length<3)return;var sec=el("section","row");sec.appendChild(el("h3",0,r[0]));var rl=el("div","rail");r[1].slice(0,24).forEach(function(d){rl.appendChild(card(d))});sec.appendChild(rl);V.appendChild(sec)})}
+function det(id){var d=RAW[id];if(!d){home();return}
+ var w=el("div","det"),i=el("div"),pp=poster(d,"big");w.appendChild(pp);
+ i.appendChild(el("p","kick",(d.k==="F"?"Film":"Dizi")+(d.tr?" · Türk yapımı":"")));i.appendChild(el("h2",0,d.t));i.appendChild(meta(d));i.appendChild(el("p","bl",d.b));i.appendChild(kunye(d));
+ var fc=el("div","facts");[[d.k==="F"?"Yönetmen":"Yaratıcı",d.i],[d.k==="F"?"Süre":"Uzunluk",d.l],["Dönem",Math.floor(d.y/10)*10+"’lar"],["Menşe",d.tr?"Türk yapımı":"Yabancı yapım"]].forEach(function(f){if(!f[1])return;var x=el("div");x.appendChild(el("small",0,f[0]));x.appendChild(el("b",0,f[1]));fc.appendChild(x)});i.appendChild(fc);
+ var tg=el("div","tags");d.g.split("").forEach(function(c){tg.appendChild(el("span",0,G[c]))});d.m.split("").forEach(function(c){tg.appendChild(el("span",0,M[c]))});i.appendChild(tg);
+ var ac=el("div","acts"),lb=btn(L.indexOf(id)>-1?"Listemden çıkar":"Listeme ekle","btn",function(){tog(id);lb.textContent=L.indexOf(id)>-1?"Listemden çıkar":"Listeme ekle"});
+ ac.appendChild(lb);var cb=btn("Bağlantıyı kopyala","btn g",function(){cp(cb)});ac.appendChild(cb);i.appendChild(ac);i.appendChild(izle(d));w.appendChild(i);V.appendChild(w);
+ var sm=RAW.filter(function(x){return x.id!==id}).map(function(x){var s=0;x.g.split("").forEach(function(c){if(has(d,"g",c))s+=2});x.m.split("").forEach(function(c){if(has(d,"m",c))s++});if(x.k===d.k)s+=.5;return[s+x.r/20,x]}).sort(function(p,q){return q[0]-p[0]}).slice(0,10);
+ var sec=el("section","row");sec.appendChild(el("h3",0,"Benzer yapımlar"));var rl=el("div","rail");sm.forEach(function(z){rl.appendChild(card(z[1]))});sec.appendChild(rl);V.appendChild(sec);omdb(d,pp,i)}
+var OC={};
+function omdb(d,pp,i){var ox=el("div","ox"),ty=d.k==="F"?"movie":"series";i.insertBefore(ox,i.querySelector(".kun"));var st=el("p","kn","Ek bilgiler yükleniyor…");ox.appendChild(st);
+ function ok(v){return v&&v!=="N/A"}
+ function show(o){if(!o||o.Response==="False")return;
+  if(ok(o.Poster)){var im=new Image();im.onload=function(){pp.style.background='url("'+o.Poster+'") center/cover';pp.classList.add("has")};im.src=o.Poster}
+  var bx=el("div","kun");bx.appendChild(el("h4",0,"Oyuncular ve ayrıntılar"));
+  [["Oyuncular",o.Actors],["Senaryo",o.Writer],["Ödüller",o.Awards],["Ülke",o.Country],["Orijinal dil",o.Language],["IMDb oy sayısı",o.imdbVotes],["Sınıf",o.Rated]].forEach(function(r){if(!ok(r[1]))return;var x=el("div","kr");x.appendChild(el("span",0,r[0]));x.appendChild(el("b",0,r[1]));bx.appendChild(x)});
+  if(ok(o.Plot))bx.appendChild(el("p","kn","Orijinal özet (İngilizce): "+o.Plot));
+  if(ok(o.imdbID)){var p=el("p","kn"),a=el("a",0,"IMDb sayfasını aç");a.href="https://www.imdb.com/title/"+o.imdbID+"/";a.target="_blank";a.rel="noopener";p.appendChild(a);bx.appendChild(p)}
+  st.remove();ox.appendChild(bx)}
+ if(OC[d.id]){show(OC[d.id]);return}
+ function q(y){return fetch("https://www.omdbapi.com/?apikey=c62cc589&plot=full&type="+ty+"&t="+encodeURIComponent(d.t)+(y?"&y="+d.y:"")).then(function(r){return r.json()})}
+ q(1).then(function(o){return o.Response==="False"?q(0):o}).then(function(o){if(o.Response==="True"||/not found/i.test(o.Error||""))OC[d.id]=o;if(o.Response==="False")st.textContent="Ek bilgi bulunamadı"+(o.Error?" ("+o.Error+")":"");show(o)}).catch(function(){st.textContent="Ek bilgiler alınamadı: tarayıcı OMDb’ye bağlanamadı."})}
+function kunye(d){var w=el("div","kun"),mo=d.m.split("").map(function(c){return M[c]}),gn=d.g.split("").map(function(c){return G[c]});
+ w.appendChild(el("h4",0,"Künye"));
+ [["Tür",gn.join(", ")],["Yapım yılı",d.y],[d.k==="F"?"Süre":"Sezon",d.l||"—"],[d.k==="F"?"Yönetmen":"Yaratıcı",d.i||"—"],["IMDb",d.r.toFixed(1)+" / 10"],["Menşe",d.tr?"Yerli yapım":"Yabancı yapım"],["Ruh hali",mo.join(", ")]].forEach(function(r){var x=el("div","kr");x.appendChild(el("span",0,r[0]));x.appendChild(el("b",0,String(r[1])));w.appendChild(x)});
+ var rk=RAW.filter(function(x){return x.k===d.k}).sort(function(a,b){return b.r-a.r}),n=rk.indexOf(d)+1;
+ w.appendChild(el("p","kn",d.y+" yapımı "+gn.join(" / ").toLocaleLowerCase("tr")+" türünde bir "+(d.k==="F"?"film":"dizi")+". Katalogdaki "+rk.length+" "+(d.k==="F"?"film":"dizi")+" arasında IMDb puanına göre "+n+". sırada. "+mo.join(", ").toLocaleLowerCase("tr")+" bir akşam arayanlara uygun."));
+ return w}
+function lib(){V.appendChild(el("h2","vt","Listem"));var l=L.map(function(i){return RAW[i]}).filter(Boolean);if(!l.length)V.appendChild(el("p","empty","Listen boş. Bir yapımın sayfasında “Listeme ekle” düğmesine bas."));else grid(l);var wl=RAW.filter(function(d){return WS[d.id]&&WS[d.id].w});if(wl.length){V.appendChild(el("h2","vt","İzlediklerim"));grid(wl)}}
+var STEPS=[{k:"m",q:"Bu akşam nasıl hissediyorsun?",o:[["1","Neşeli"],["2","Duygusal"],["3","Heyecanlı"],["4","Düşündürücü"],["5","Gergin"],["6","Rahatlatıcı"]]},
+{k:"g",x:1,q:"Hangi türler çekiyor?",s:"İstediğin kadar seç.",o:Object.keys(G).map(function(c){return[c,G[c]]})},
+{k:"k",q:"Film mi, dizi mi?",o:[["F","Film"],["D","Dizi"],["","Fark etmez"]]},
+{k:"o",q:"Yerli mi, yabancı mı?",o:[["t","Yerli"],["y","Yabancı"],["","Fark etmez"]]}];
+function wizStart(){W={s:0,p:{},a:{m:"",g:[],k:"",o:"",e:"",r:""}};wiz()}
+function wiz(){V.replaceChildren();var p=el("div","panel"),s=STEPS[W.s],last=W.s===STEPS.length-1;
+ var pr=el("div","prog");STEPS.forEach(function(_,i){pr.appendChild(el("i",i<=W.s?"on":""))});p.appendChild(pr);
+ p.appendChild(el("p","cnt","Soru "+(W.s+1)+" / "+STEPS.length));p.appendChild(el("h2",0,s.q));p.appendChild(el("p","sub",s.s||"Bir seçenek seç ya da geç."));
+ var t=el("div","tiles");s.o.forEach(function(o){var b=btn(o[1],"tile",function(){if(s.x){var i=W.a.g.indexOf(o[0]);i>-1?W.a.g.splice(i,1):W.a.g.push(o[0])}else{W.a[s.k]=o[0];W.p[s.k]=o[0]}wiz()});
+  b.setAttribute("aria-pressed",String(s.x?W.a.g.indexOf(o[0])>-1:W.p[s.k]===o[0]));t.appendChild(b)});p.appendChild(t);
+ if(last){var dt=el("details","adv");dt.appendChild(el("summary",0,"Daha fazla ayrıntı (isteğe bağlı)"));
+  [["e","Dönem",[["","Fark etmez"],["o","2000 öncesi"],["m","2000–2014"],["n","2015 ve sonrası"]]],["r","En düşük IMDb",[["","Fark etmez"],["7.5","7.5 ve üstü"],["8","8.0 ve üstü"],["8.5","8.5 ve üstü"]]]].forEach(function(f){var l=el("label",0,f[1]),sl=el("select");f[2].forEach(function(o){var op=el("option",0,o[1]);op.value=o[0];sl.appendChild(op)});sl.value=W.a[f[0]];sl.onchange=function(){W.a[f[0]]=sl.value};l.appendChild(sl);dt.appendChild(l)});p.appendChild(dt)}
+ var n=el("div","nav");n.appendChild(btn(W.s?"Geri":"Vazgeç","btn g",function(){if(W.s){W.s--;wiz()}else toHome()}));
+ n.appendChild(btn(last?"Perdeyi aç":"Devam et","btn",function(){if(!last){W.s++;wiz();return}RA=JSON.parse(JSON.stringify(W.a));RO=0;var h="sonuc-"+rec(W.a).join("-");location.hash==="#"+h?route():go(h)}));
+ p.appendChild(n);V.appendChild(p)}
+var RA=null,RO=0;
+function rec(a,o){o=o||0;var pool=RAW.filter(function(d){return(!a.k||d.k===a.k)&&(!a.o||(a.o==="t")===d.tr)&&!(WS[d.id]&&WS[d.id].w)});
+ var st=pool.filter(function(d){return(!a.e||(a.e==="o"?d.y<2000:a.e==="m"?d.y>=2000&&d.y<2015:d.y>=2015))&&(!a.r||d.r>=+a.r)});if(st.length>=5)pool=st;
+ var mx=(a.m?3:0)+(a.g.length?2:0)+1;PCT={};
+ return pool.map(function(d){var x=d.r/10;if(a.m&&has(d,"m",a.m))x+=3;if(a.g.some(function(c){return has(d,"g",c)}))x+=2;PCT[d.id]=Math.round(60+39*Math.min(x,mx)/mx);return[x,d]}).sort(function(p,q){return q[0]-p[0]}).slice(o,o+5).map(function(z){return z[1].id})}
+function res(ids){var l=ids.map(function(i){return RAW[i]}).filter(Boolean);if(!l.length){home();return}
+ V.appendChild(el("p","kick","Senin için seçtik"));V.appendChild(el("h2","vt","Bu akşamın beş önerisi"));
+ var g=el("div","rgrid");l.forEach(function(d){var r=el("div","rc");r.appendChild(card(d));if(PCT[d.id])r.appendChild(el("p","pc","%"+PCT[d.id]+" eşleşme"));r.appendChild(el("p",0,d.b));g.appendChild(r)});V.appendChild(g);
+ var a=el("div","acts");a.style.marginTop="26px";var cb=btn("Bağlantıyı kopyala","btn",function(){cp(cb)});a.appendChild(cb);if(RA)a.appendChild(btn("Başka öner","btn g",function(){RO+=5;var n=rec(RA,RO);if(n.length<1){RO=0;n=rec(RA,0)}go("sonuc-"+n.join("-"))}));a.appendChild(btn("Yeniden öner","btn g",function(){go("oner")}));V.appendChild(a)}
+function toHome(){$("#q").value="";if(location.hash.length>1)location.hash="";else route()}
+function route(){var h=location.hash.slice(1),m;$("#q").value="";V.className="";V.replaceChildren();window.scrollTo(0,0);
+ if(h==="listem")lib();else if(h==="oner")wizStart();else if(h==="afis-listesi")afisKontrol();else if(m=h.match(/^yapim-(\d+)$/))det(+m[1]);else if(m=h.match(/^sonuc-([\d-]+)$/))res(m[1].split("-").map(Number));else home();
+ void V.offsetWidth;V.className="in"}
+$("#lg").onclick=toHome;$("#ls").onclick=function(){go("listem")};$("#on").onclick=function(){go("oner")};
+$("#q").oninput=function(){var raw=this.value.trim(),v=raw.toLocaleLowerCase("tr");if(!v){route();return}
+ var r=RAW.filter(function(d){return(d.t+" "+d.i+" "+d.g.split("").map(function(c){return G[c]}).join(" ")).toLocaleLowerCase("tr").indexOf(v)>-1});
+ V.replaceChildren();V.className="in";V.appendChild(el("h2","vt","“"+raw+"” için "+r.length+" sonuç"));grid(r)};
+window.addEventListener("hashchange",route);cnt();route();
+function nz(s){return s.toLocaleLowerCase("tr").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ı/g,"i").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim()}
+function bg(s){var a=[];s=" "+s+" ";for(var i=0;i<s.length-1;i++)a.push(s.substr(i,2));return a}
+function dice(a,b){var x=bg(a),y=bg(b),m={},c=0;x.forEach(function(g){m[g]=(m[g]||0)+1});y.forEach(function(g){if(m[g]>0){m[g]--;c++}});return 2*c/(x.length+y.length)}
+$("#q").oninput=function(){var raw=this.value.trim(),v=nz(raw);if(!v){route();return}
+ var r=RAW.filter(function(d){return nz(d.t+" "+d.i+" "+d.g.split("").map(function(c){return G[c]}).join(" ")).indexOf(v)>-1});
+ V.replaceChildren();V.className="in";V.appendChild(el("h2","vt","“"+raw+"” için "+r.length+" sonuç"));
+ if(r.length){grid(r);return}
+ var al=RAW.map(function(d){var t=nz(d.t);return[Math.max(dice(v,t),t.split(" ").reduce(function(m,w){return Math.max(m,dice(v,w))},0)),d]}).filter(function(z){return z[0]>=.4}).sort(function(a,b){return b[0]-a[0]}).slice(0,8).map(function(z){return z[1]});
+ V.appendChild(el("p","empty",al.length?"Tam eşleşme yok. Şunları mı aradın?":"Katalogda bulamadık. Bunun yerine yüksek puanlılara bak:"));
+ if(!al.length)al=RAW.slice().sort(function(a,b){return b.r-a.r}).slice(0,8);
+ grid(al);
+ var a2=el("div","acts");a2.style.marginTop="20px";a2.appendChild(btn("Bana öner","btn g",function(){go("oner")}));V.appendChild(a2)};
+var CHS={};`Ayla|3a2a1e|l|4a5d3a|3b3b2e||Süleyman
+Selvi Boylum Al Yazmalım|2b2b2b|l|6b4a2f|2c2c2c||Cemşir
+Leyla ile Mecnun|2a1d14|l|d6a22e|2b2b3a||Mecnun
+Behzat Ç.|1e1e1e|l|2f3a4a|222222|4|Behzat
+Ezel|1a1a1a|l|111111|111111|6|Ezel
+Şahsiyet|8a8a8a|l|3a3a3a|2a2a2a|6|Agâh
+Parasite|1a1a1a|l|cfcfcf|1f1f1f|2|Ki-woo
+Inception|3b2a1e|l|2a2f3a|2a2f3a|6|Cobb
+Interstellar|5a4632|l|7a6a4f|3a3a3a||Cooper
+The Matrix|111111|l|0b0b0b|0b0b0b|26|Neo
+The Dark Knight|111111|l|222222|222222|3m|Batman
+Gladiator|3a2a1e|l|8a1f1f|5a3a22|4|Maximus
+Whiplash|3a2a1e|l|e8e8e8|2a2a2a||Andrew
+Pulp Fiction|111111|l|111111|111111|6|Vincent
+The Shawshank Redemption|2a2a2a|l|7a7f86|3a4a6a||Andy
+Forrest Gump|c9a86a|l|e8e8e8|3a4a6a||Forrest
+Amélie|2a1e16|l|c0392b|2a2a2a||Amélie
+Eternal Sunshine of the Spotless Mind|d97a2b|l|e0701f|3a4a6a||Clementine
+Casablanca|1a1a1a|l|f0eadc|1a1a1a|1|Rick
+The Intouchables|1a1a1a|d|b6362f|2a2a2a||Driss
+Back to the Future|4a3223|l|c0392b|3a5ea0||Marty
+Psycho|3a2a1e|l|7a8aa0|2a2a2a||Norman
+Alien|3a2a1e|l|9a9a9a|555555|9|Ripley
+The Shining|1a1a1a|l|7a1f1f|2a2a2a||Jack
+Spirited Away|2a1e16|l|e08aa8|e8e8e8||Chihiro
+Coco|111111|m|e8e8e8|2a4a8a||Miguel
+Spider-Man: Into the Spider-Verse|111111|d|8a1020|111111|m|Miles
+The Godfather|111111|l|111111|111111|6|Michael
+Fight Club|c9a86a|l|b6362f|2a2a2a||Tyler
+Se7en|3a2a1e|l|4a4a52|2a2a2a|6|Somerset
+Oppenheimer|111111|l|3a3a3a|2a2a2a|16|Oppenheimer
+Up|b8b8b8|l|7a4a2a|3a3a3a|2|Carl
+Joker|2f8f4a|l|a8142a|7a1a8a||Arthur
+Breaking Bad|8a8a8a|l|9aa07a|3a3a3a|124|Walter
+Dark|3a2a1e|l|e8c93a|2a2a2a||Jonas
+The Office (US)|3a2a1e|l|2a4a8a|2a2a2a|6|Michael
+Ted Lasso|4a3223|l|1e5aa8|2a2a2a|14|Ted
+Chernobyl|6a5a4a|l|3a4a3a|2a2a2a||Legasov
+Fleabag|2a1e16|l|7a1f2a|222222||Fleabag
+Avatar: The Last Airbender|e0b48a|l|e0902a|c0391b|8|Aang
+Stranger Things|9a6a3a|l|e08aa8|3a3a3a||Onbir
+The Haunting of Hill House|2a1e16|l|3a3a4a|2a2a2a|5|Nell
+Game of Thrones|6a4a2a|l|555555|333333|35|Jon
+Black Mirror|222222|l|3a3a40|222222|2|Anonim
+Sherlock|2a1e16|l|2a2f4a|222222|1|Sherlock
+Friends|c9a86a|l|d9534f|3a4a6a||Rachel
+Peaky Blinders|1a1a1a|l|222222|222222|16|Tommy
+The Last of Us|3a2a1e|l|6a7a5a|3a3a3a|4|Joel
+Better Call Saul|111111|l|c9a227|2a2a2a|6|Saul
+Brooklyn Nine-Nine|3a2a1e|l|3a6ab8|2a2a2a||Jake
+Çocuklar Duymasın|3a2a1e|l|7a4a2a|2a2a2a||Baba
+Schindler’s List|2a2a2a|l|2a2a2a|2a2a2a|6|Oskar
+12 Angry Men|3a3a3a|l|e8e8e8|3a3a3a|6|Jüri 8
+The Lord of the Rings: The Fellowship of the Ring|3a2a1e|l|3a5a3a|5a3a22|3|Frodo
+The Empire Strikes Back|4a3223|l|c9b78a|3a3a3a||Luke
+Goodfellas|111111|l|2a2a2a|2a2a2a|6|Henry
+One Flew Over the Cuckoo’s Nest|8a5a2a|l|3a5a8a|3a5a8a|1|McMurphy
+Léon: The Professional|111111|l|3a3a3a|2a2a2a|12|Léon
+The Silence of the Lambs|3a2a1e|l|222a3a|2a2a2a||Clarice
+Saving Private Ryan|3a2a1e|l|5a6a3a|4a4a2a||Miller
+The Green Mile|3a2a1e|l|2a3a5a|2a2a2a||Paul
+Life Is Beautiful|1a1a1a|l|3a5a3a|2a2a2a|1|Guido
+The Pianist|2a2a2a|l|3a3a3a|2a2a2a||Szpilman
+Django Unchained|111111|d|3a6ab8|3a2a1e|1|Django
+The Prestige|3a2a1e|l|2a2a2a|2a2a2a|16|Angier
+Memento|3a2a1e|l|3a3a3a|2a2a2a|6|Leonard
+The Departed|3a2a1e|l|2a2a3a|2a2a2a|6|Billy
+Good Will Hunting|3a2a1e|l|7a8a5a|3a4a6a||Will
+Inglourious Basterds|3a2a1e|l|4a5a3a|4a4a2a|1|Aldo
+The Lion King|6a3a1a|x|d9a441|d9a441|5|Simba
+WALL·E|8a7a5a|x|c9a227|555555|9|WALL·E
+Princess Mononoke|2a1e16|l|e8e8e8|3a3a3a|5|San
+Your Name|111111|l|2a4a8a|2a2a2a||Taki
+Rick and Morty|4aa8c0|l|e8e8e8|8a8a8a|2|Rick
+The Wire|3a2a1e|l|2a3a5a|2a2a2a||McNulty
+The Sopranos|111111|l|2a2a2a|2a2a2a|6|Tony
+Band of Brothers|3a2a1e|l|5a6a3a|4a4a2a||Winters
+Fargo|3a2a1e|l|7a5a3a|2a2a2a|1|Molly
+True Detective|3a2a1e|l|7a6a4a|3a3a3a|6|Rust
+Mindhunter|3a2a1e|l|7a5a3a|3a3a3a|6|Holden
+Succession|8a8a8a|l|2a3a5a|2a2a2a|6|Logan
+Severance|3a2a1e|l|3a4a5a|2a2a2a|6|Mark
+The Bear|111111|l|e8e8e8|2a2a2a||Carmy
+Arcane|3a8ad8|l|3a3a4a|5a2a5a|5|Jinx
+Mr. Robot|111111|l|3a3a3a|2a2a2a|2|Elliot
+Westworld|c9a86a|l|3a6ab8|e8e8e8|5|Dolores
+The Mandalorian|888888|l|8a9aa8|3a3a3a|m|Din
+The Boys|3a2a1e|l|3a3a3a|2a2a2a|3|Butcher
+Ozark|3a2a1e|l|4a5a6a|3a3a3a||Marty
+Seinfeld|2a1e16|l|3a5a8a|2a2a2a||Jerry
+Parks and Recreation|c9a86a|l|3a6a8a|2a2a2a||Leslie
+The Crown|6a4a2a|l|5a3a8a|2a2a2a||Elizabeth
+Narcos|111111|l|e8e8e8|2a2a2a|4|Escobar`.split("\n").forEach(function(l){var a=l.split("|");CHS[a[0]]=a});
+(function(){
+var K="perdearkasi-ayar",on=true,say=true,w,cv,bx,raf=0,X=40,D=1,mode=0,tm=0,fa=0,fr=0,J=0,jt=-1,last=0,bt=0,li=0,ctx;
+try{var s=JSON.parse(localStorage.getItem(K)||"null");if(s){on=s.on!==false;say=s.say!==false}else if(matchMedia("(prefers-reduced-motion:reduce)").matches)on=false}catch(e){}
+function save(){try{localStorage.setItem(K,JSON.stringify({on:on,say:say}))}catch(e){}}
+var tp=RAW.filter(function(d){return d.r>=8.3}),h=tp[new Date().getDate()%tp.length],a=CHS[h.t],SK={l:"#f1c9a0",m:"#c68642",d:"#8d5524"};
+var C=a?{h:"#"+a[1],s:SK[a[2]]||"#e0b48a",t:"#"+a[3],b:"#"+a[4],a:a[5]||"",n:a[6]}:{h:"#2a1e16",s:"#e0b48a",t:"hsl("+HUE[h.g[0]]+",55%,45%)",b:"#2a2a2f",a:"",n:"Oyuncu"};
+function R(c,x,y,w2,h2){ctx.fillStyle=c;ctx.fillRect(x,y,w2,h2)}
+function draw(f){return D2(f);ctx.clearRect(0,0,16,20);var A=C.a,H=function(k){return A.indexOf(k)>-1},ll=f?3:4,rl=f?4:3;
+ if(H("3"))R("#b6141c",3,9,10,8);
+ R(C.b,5,15,3,ll);R(C.b,8,15,3,rl);R("#111",5,15+ll,3,1);R("#111",8,15+rl,3,1);
+ R(C.t,4,9,8,6);R(C.t,3,9,1,4);R(C.t,12,9,1,4);R(C.s,3,13,1,1);R(C.s,12,13,1,1);
+ if(H("6")){R("#eeeeee",6,9,4,1);R("#b6141c",7,10,2,4)}
+ R(C.s,5,3,6,6);
+ if(!H("8")){R(C.h,5,2,6,3);R(C.h,5,5,1,2);R(C.h,10,5,1,2)}
+ if(H("5")){R(C.h,4,3,1,9);R(C.h,11,3,1,9)}
+ R("#111",6,6,1,1);R("#111",9,6,1,1);
+ if(H("4")){R(C.h,6,7,4,2)}else{R("#a0524a",7,8,2,1)}
+ if(H("2")){R("#111",5,6,6,1);R("#cfe6ff",6,6,1,1);R("#cfe6ff",9,6,1,1)}
+ if(H("m")){R("#111",5,5,6,2);R("#ffffff",6,6,1,1);R("#ffffff",9,6,1,1)}
+ if(H("1")){R("#3a2a1e",4,2,8,1);R("#3a2a1e",5,0,6,2)}
+ if(H("9")){R("#e8c93a",5,1,6,3);R("#e8c93a",4,3,8,1)}
+}
+function D2(f){ctx.clearRect(0,0,24,30);var A=C.a,H=function(k){return A.indexOf(k)>-1},l1=f?4:5,l2=f?5:4,S2=[],br=H("8")?"#6b4a35":C.h;
+ function Q(c,x,y,w,h){S2.push([c,x,y,w,h])}
+ ctx.fillStyle="rgba(0,0,0,.35)";ctx.fillRect(7,29,10,1);
+ if(H("3"))Q("#b6141c",6,15,12,12);
+ Q(C.b,8,23,3,l1);Q(C.b,13,23,3,l2);Q("#15151a",8,23+l1,3,1);Q("#15151a",13,23+l2,3,1);
+ Q(C.t,8,15,8,8);Q("rgba(0,0,0,.2)",8,21,8,2);
+ Q(C.t,6,15+f,2,5);Q(C.s,6,20+f,2,1);Q(C.t,16,16-f,2,5);Q(C.s,16,21-f,2,1);
+ if(H("6")){Q("#eeeeee",10,15,4,1);Q("#b6141c",11,16,2,6)}
+ Q(C.s,10,14,4,1);Q(C.s,7,5,10,9);Q("rgba(0,0,0,.12)",15,6,1,7);
+ if(!H("8")){Q(C.h,7,3,10,3);Q(C.h,7,6,1,3);Q(C.h,16,6,1,3)}
+ if(H("c"))Q(C.h,6,3,12,4);
+ if(H("q"))Q(C.h,8,1,8,3);
+ if(H("5")){Q(C.h,6,5,2,13);Q(C.h,16,5,2,13)}
+ Q(br,8,8,3,1);Q(br,13,8,3,1);
+ Q("#ffffff",8,9,3,2);Q("#ffffff",13,9,3,2);Q("#15151a",9,9,1,2);Q("#15151a",14,9,1,2);
+ Q("rgba(0,0,0,.18)",11,11,2,1);
+ if(H("4")){Q(C.h,9,12,6,3)}else{Q("#8a3a34",11,12,2,1)}
+ if(H("2")){Q("#15151a",8,8,3,1);Q("#15151a",13,8,3,1);Q("#15151a",8,11,3,1);Q("#15151a",13,11,3,1);Q("#15151a",8,9,1,2);Q("#15151a",10,9,1,2);Q("#15151a",13,9,1,2);Q("#15151a",15,9,1,2);Q("#15151a",11,9,2,1)}
+ if(H("m")){Q("#15151a",7,8,10,4);Q("#ffffff",9,9,2,1);Q("#ffffff",13,9,2,1)}
+ if(H("1")){Q("#3a2a1e",6,5,12,1);Q("#3a2a1e",8,2,8,3)}
+ if(H("9")){Q("#e8c93a",7,3,10,3);Q("#e8c93a",6,5,12,1)}
+ S2.forEach(function(s){if(s[0].charAt(0)!=="r"){ctx.fillStyle="#0d0d10";ctx.fillRect(s[1]-1,s[2]-1,s[3]+2,s[4]+2)}});
+ S2.forEach(function(s){ctx.fillStyle=s[0];ctx.fillRect(s[1],s[2],s[3],s[4])})}
+function talk(){var T=["Merhaba! Ben "+C.n+".","Bugünün önerisi: "+h.t+". Tıkla, sayfasına gidelim.","Ne izleyeceğini bilmiyor musun? “Bana öner”i dene.","Beğendiklerini Listem’e eklemeyi unutma!"];
+ bx.textContent=T[li++%T.length];bx.className="pxb on";bx.style.left=Math.max(-X,Math.min(-63,innerWidth-X-190))+"px";clearTimeout(bt);bt=setTimeout(function(){bx.className="pxb"},5000)}
+function step(t){var dt=Math.min(.05,(t-last)/1000);last=t;tm-=dt;
+ if(tm<=0){mode=Math.random()<.7?1:0;if(mode)D=Math.random()<.5?-1:1;tm=2+Math.random()*4}
+ if(bx.className.indexOf("on")>-1)mode=0;
+ if(mode){X+=D*45*dt;var mx=innerWidth-64;if(X<0){X=0;D=1}if(X>mx){X=mx;D=-1}fa+=dt;if(fa>.16){fa=0;fr^=1;draw(fr)}}else if(fr){fr=0;draw(0)}
+ if(jt>=0){jt+=dt;J=Math.sin(Math.min(jt,.5)/.5*Math.PI)*34;if(jt>.5){jt=-1;J=0}}
+ w.style.transform="translate("+X+"px,"+(-J)+"px)";cv.style.transform=D<0?"scaleX(-1)":"";raf=requestAnimationFrame(step)}
+function make(){if(w)return;cv=document.createElement("canvas");cv.className="px";cv.width=24;cv.height=30;ctx=cv.getContext("2d");draw(0);
+ w=el("div","pxw");bx=el("div","pxb");w.appendChild(bx);w.appendChild(cv);document.body.appendChild(w);
+ w.onclick=function(e){if(e.target===bx)return;jt=0;if(say)talk()};
+ bx.onclick=function(){go("yapim-"+h.id);bx.className="pxb"};
+ last=performance.now();raf=requestAnimationFrame(step)}
+function kill(){if(!w)return;cancelAnimationFrame(raf);w.remove();w=null}
+var g=document.createElement("button");g.className="btn g s";g.type="button";g.textContent="⚙";g.title="Ayarlar";g.setAttribute("aria-label","Ayarlar");
+$("header nav").insertBefore(g,$("#on"));
+var P=el("div","pset");P.appendChild(el("h4",0,"Ayarlar"));
+function chk(txt,val,fn){var l=el("label"),i=el("input");i.type="checkbox";i.checked=val;i.onchange=function(){fn(i.checked);save()};l.appendChild(i);l.appendChild(document.createTextNode(txt));P.appendChild(l)}
+chk("Pixel figür (günün karakteri)",on,function(v){on=v;if(v)make();else kill()});
+chk("Konuşma balonları",say,function(v){say=v});
+var K2="perdearkasi-ayar2",S={t:"dark",c:"#e0313a",z:1,m:0};
+try{var s2=JSON.parse(localStorage.getItem(K2)||"null");if(s2)for(var k in s2)S[k]=s2[k]}catch(e){}
+function sv(){try{localStorage.setItem(K2,JSON.stringify(S))}catch(e){}}
+function ap(){var d=document.documentElement,t=S.t==="system"?(matchMedia("(prefers-color-scheme:light)").matches?"light":"dark"):S.t;d.setAttribute("data-t",t);d.setAttribute("data-m",S.m?"1":"0");d.style.setProperty("--red",S.c);d.style.setProperty("--pz",S.z)}
+function sel(lb,o,v,fn){var b=el("label",0,lb),s=el("select");o.forEach(function(x){var p=el("option",0,x[1]);p.value=x[0];s.appendChild(p)});s.value=String(v);s.onchange=function(){fn(s.value);sv();ap()};b.appendChild(s);P.appendChild(b)}
+sel("Tema",[["dark","Koyu"],["light","Aydınlık"],["system","Sistem"]],S.t,function(v){S.t=v});
+sel("Figür boyutu",[["0.8","Küçük"],["1","Normal"],["1.3","Büyük"]],S.z,function(v){S.z=+v});
+var cl=el("label",0,"Vurgu rengi"),sw=el("div","sw");[["#e0313a","Kırmızı"],["#d9a21b","Altın"],["#3a86ff","Mavi"],["#2fb36d","Yeşil"]].forEach(function(c){var b=btn("","",function(){S.c=c[0];sv();ap();[].forEach.call(sw.children,function(x){x.className=x===b?"on":""})});b.style.background=c[0];b.title=c[1];b.setAttribute("aria-label",c[1]);b.className=S.c===c[0]?"on":"";sw.appendChild(b)});cl.appendChild(sw);P.appendChild(cl);
+chk("Hareketi azalt",!!S.m,function(v){S.m=v?1:0;sv();ap()});
+var rb=btn("Rastgele yapım aç","btn g s",function(){P.classList.remove("on");go("yapim-"+Math.floor(Math.random()*RAW.length))});P.appendChild(rb);
+document.addEventListener("keydown",function(e){if(e.key==="/"&&document.activeElement.tagName!=="INPUT"){e.preventDefault();$("#q").focus()}});
+ap();
+document.body.appendChild(P);g.onclick=function(){P.classList.toggle("on")};
+document.addEventListener("keydown",function(e){if(e.key==="Escape")P.classList.remove("on")});
+if(on)make();
+})();
+})();
+</script>
+<!-- weinc-made-with-badge --><div data-weinc-badge style="position:fixed;bottom:14px;right:14px;z-index:2147483000;display:inline-flex;align-items:stretch;max-width:calc(100vw - 28px);border-radius:999px;background:linear-gradient(135deg,#17181d 0%,#0b0b0f 60%,#1b1d26 100%);border:1px solid rgba(255,255,255,.16);box-shadow:0 10px 30px rgba(0,0,0,.28),0 2px 6px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.1);font:500 12px/1 ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:.01em;white-space:nowrap;overflow:hidden;-webkit-font-smoothing:antialiased"><a href="https://we.inc/?ref=58aa34d72180" target="_blank" rel="nofollow sponsored noopener noreferrer" aria-label="Made with we.inc" style="display:inline-flex;align-items:center;gap:6px;padding:8px 12px 8px 11px;color:rgba(255,255,255,.72);text-decoration:none"><svg width="17" height="17" viewBox="0 0 373 376" fill="#fff" aria-hidden="true" style="flex:none;display:block"><path d="M0 0 C12.4 6.8 12.4 6.8 17.1 9.4 C18.1 10 19.1 10.6 20.1 11.1 C21.1 11.7 22.2 12.3 23.2 12.9 C24.2 13.5 25.3 14.1 26.4 14.7 C28.9 16.1 31.5 17.6 34 19 C34.3 36.1 34.5 53.1 34.7 70.2 C34.7 78.1 34.8 86.1 35 94 C35.1 100.9 35.2 107.8 35.2 114.7 C35.2 118.4 35.3 122.1 35.4 125.7 C35.9 148 35.9 148 32.7 153 C29.4 156.3 25.5 157.6 21 159 C19.2 160 17.4 161.1 15.6 162.2 C14 163.1 12.4 164.1 10.8 165 C9.6 165.7 9.6 165.7 8.3 166.5 C7.5 166.9 6.7 167.4 5.9 167.9 C5.2 168.3 4.5 168.7 3.8 169.1 C2 170 2 170 0 170 C0 113.9 0 57.8 0 0 Z" transform="translate(200,68)"/> <path d="M0 0 C4 2 7.9 4 12 6 C14 6.7 15.9 7.4 18 8.1 C24.4 10.7 29.9 13.3 34 19 C38.4 29.8 38.3 45.2 34 56 C29 62.9 21.2 65.6 13.5 68.6 C7.7 70.9 2.5 74.2 -2.9 77.4 C-5 78.7 -7.2 79.9 -9.4 81.2 C-13.9 83.8 -18.5 86.5 -23.1 89.1 C-24.3 89.8 -25.5 90.5 -26.6 91.1 C-28.9 92.4 -31.1 93.7 -33.3 95 C-35.3 96.1 -37.3 97.3 -39.3 98.4 C-41 99.4 -42.8 100.5 -44.6 101.6 C-45.3 102.1 -46.1 102.6 -46.9 103.1 C-47.9 103.7 -47.9 103.7 -49 104.3 C-51.9 105.3 -53.2 104.4 -56 103 C-58.2 101.8 -60.4 100.6 -62.6 99.3 C-63.2 99 -63.8 98.6 -64.5 98.2 C-66.4 97.1 -68.4 96 -70.3 94.9 C-71.6 94.1 -73 93.4 -74.3 92.6 C-77.5 90.7 -80.8 88.9 -84 87 C-84 85.7 -84 84.4 -84 83 C-83 82.4 -82 81.9 -80.9 81.3 C-71.1 75.9 -61.3 70.3 -51.6 64.6 C-42.4 59.2 -33.1 53.9 -23.8 48.6 C-22.7 48 -21.6 47.3 -20.5 46.7 C-18.9 45.8 -18.9 45.8 -17.2 44.9 C-12.9 42.4 -8.6 39.8 -4.4 37.3 C-2 36 -2 36 0 36 C0 24.1 0 12.2 0 0 Z" transform="translate(255,195)"/> <path d="M0 0 C3.8 34.1 3.8 34.1 -1.9 43 C-7.3 47.8 -13.8 50.2 -20.4 52.6 C-26.7 55.1 -32.3 58.7 -38.1 62.1 C-41.2 63.9 -44.3 65.7 -47.4 67.5 C-49 68.4 -50.6 69.4 -52.1 70.4 C-53.9 71.6 -53.9 71.6 -57 73 C-61.3 71.9 -64.9 70.1 -68.7 67.9 C-69.7 67.3 -70.7 66.7 -71.8 66 C-72.9 65.4 -74 64.8 -75.1 64.1 C-76.1 63.5 -77.2 62.9 -78.3 62.2 C-83.2 59.4 -87.7 56.6 -92 53 C-85.7 48.6 -79.2 44.7 -72.4 41 C-64.3 36.4 -56.2 31.8 -48.2 27.1 C-39.5 22 -30.8 17 -22.1 11.9 C-21 11.3 -19.9 10.7 -18.8 10.1 C-1.4 0 -1.4 0 0 0 Z" transform="translate(179,179)"/> <path d="M0 0 C4 2 7.9 4 12 6 C14 6.7 15.9 7.4 18 8.2 C24.4 10.7 29.9 13.3 34 19 C36.1 24.9 36.2 31.1 36.2 37.3 C36.2 38.1 36.2 38.9 36.2 39.8 C36.3 45 36.2 50.2 34 55 C30.1 58.8 25.9 60.8 21 63 C19.2 64 17.4 65.1 15.6 66.2 C14 67.1 12.4 68.1 10.8 69 C9.6 69.7 9.6 69.7 8.3 70.5 C7.5 70.9 6.7 71.4 5.9 71.9 C5.2 72.3 4.5 72.7 3.8 73.1 C2 74 2 74 0 74 C0 49.6 0 25.2 0 0 Z" transform="translate(118,116)"/></svg><span>Made with <span style="color:#fff;font-weight:700;letter-spacing:-.01em">we.inc</span></span></a><span aria-hidden="true" style="width:1px;background:rgba(255,255,255,.14);margin:7px 0"></span><a href="https://my.we.inc/billing/go?plan=starter&amp;site=b1d1fdf1-e067-480c-8b57-0209b2316571&amp;remove_badge=b1d1fdf1-e067-480c-8b57-0209b2316571" target="_blank" rel="nofollow sponsored noopener noreferrer" title="Your site? Remove this badge" aria-label="Remove this badge" data-weinc-x style="display:inline-flex;align-items:center;padding:8px 13px 8px 11px;color:rgba(255,255,255,.56);text-decoration:none"><span data-weinc-t>Remove</span><svg width="9" height="9" viewBox="0 0 10 10" fill="none" aria-hidden="true" style="flex:none;display:block"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></a></div><style>[data-weinc-t]{display:inline-block;max-width:0;opacity:0;overflow:hidden;vertical-align:bottom;transition:max-width .22s ease,opacity .18s ease,margin .22s ease}[data-weinc-x]:hover,[data-weinc-x]:focus-visible{color:#fff!important}[data-weinc-x]:hover [data-weinc-t],[data-weinc-x]:focus-visible [data-weinc-t]{max-width:5em;opacity:1;margin-right:5px}@media (prefers-reduced-motion:reduce){[data-weinc-t]{transition:none}}[data-weinc-room]{display:none}@media (max-width:640px){[data-weinc-room]{display:block;height:72px}}</style><div data-weinc-room aria-hidden="true"></div><!-- /weinc-made-with-badge -->
+</body>
+        </html>

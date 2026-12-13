@@ -1007,7 +1007,8 @@ The Fantastic Four: First Steps|2025|6.8|F|0|AB|13|Matt Shakman|115 dk|Retro-fü
 Thunderbolts*|2025|7.1|F|0|AK|3|Jake Schreier|127 dk|Bir araya getirilen antikahramanlar, ölümcül bir tuzağın ardından birlikte çalışmak zorunda kalır.
 Wicked|2024|7.3|F|0|RD|12|Jon M. Chu|160 dk|Oz Diyarı'nda yeşil tenli Elphaba ile popüler Glinda'nın beklenmedik dostluğu.
 Gladiator II|2024|6.4|F|0|AD|3|Ridley Scott|148 dk|Roma'nın esir aldığı Lucius, arenada imparatorluğun kaderini değiştirecek bir savaşa girer.
-A Complete Unknown|2024|7.3|F|0|D|26|James Mangold|141 dk|Genç Bob Dylan'ın 1960'larda New York folk sahnesinden yıldızlığa yükselişi.`.split("\n").map(function(l,i){var a=l.split("|");return{id:i,t:a[0],y:+a[1],r:+a[2],k:a[3],tr:a[4]==="1",g:a[5],m:a[6],i:a[7],l:a[8],b:a[9]}});
+A Complete Unknown|2024|7.3|F|0|D|26|James Mangold|141 dk|Genç Bob Dylan'ın 1960'larda New York folk sahnesinden yıldızlığa yükselişi.
+Kızılelma|2014|6.7|D|1|AG|3||1 sezon|Türkiye'nin istihbarat dünyasında, ülkesini korumaya ant içmiş bir avuç insanın gizli mücadelesi.`.split("\n").map(function(l,i){var a=l.split("|");return{id:i,t:a[0],y:+a[1],r:+a[2],k:a[3],tr:a[4]==="1",g:a[5],m:a[6],i:a[7],l:a[8],b:a[9]}});
 var V=document.getElementById("v"),$=function(s){return document.querySelector(s)},LS="perdearkasi-liste",PCT={},F="a",W;
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function btn(x,c,f){var b=el("button",c,x);b.type="button";b.onclick=f;return b}
@@ -1810,6 +1811,7 @@ var PD=`3|MV5BYzY3YjA5YzEtZjNhZC00ZDQyLWIxY2MtODBmM2ExNDlkYjBjXkEyXkFqcGdeQXVyND
 819|MV5BOWMwYjYzYmMtMWQ2Ni00NWUwLTg2MzAtYzkzMDBiZDIwOTMwXkEyXkFqcGc@
 820|MV5BMWYzZTM5ZGQtOGE5My00NmM2LWFlMDEtMGNjYjdmOWM1MzA1XkEyXkFqcGc@
 821|MV5BYTA2NTA5NDYtMzlkOC00MTQxLWI0NDQtMzk2M2YzMGE4MTkxXkEyXkFqcGc@
+822|MV5BNjdhZTQxMmItMWQ2OS00Yjc5LThhZGQtN2Q5NDg5MDhlYzBhXkEyXkFqcGc@
 /*PO*/`,PO={};PD.split("\n").forEach(function(l){var a=l.split("|");if(a[1])PO[a[0]]="https://m.media-amazon.com/images/M/"+a[1]+"._V1_SX300.jpg"});
 function afisKontrol(){V.appendChild(el("h2","vt","Afiş listesi oluşturucu"));
  var pr=el("p","kn","Başlıyor…"),ta=document.createElement("textarea"),i=0,n=0,out=[],miss=[],run=0;
